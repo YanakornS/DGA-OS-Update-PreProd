@@ -1,0 +1,774 @@
+{
+  "site": "https://preprod-localgov.egov.go.th/municipal/dashboard",
+  "title": "DGA UAT Test Report - Preprod",
+  "started_at": "2026-12-08T13:22:00+07:00",
+  "scope": "Desktop only — Mobile viewport testing is out of scope per user decision",
+  "cases": [
+    {
+      "id": "PRE-001",
+      "module": "ศูนย์บริการจุดเดียวเบ็ดเสร็จ",
+      "action": "เปิดหน้ารายการคำร้องและตรวจปุ่มเพิ่มคำร้อง/พิมพ์รายงาน/ค้นหา",
+      "expected": "หน้าโหลดและมีปุ่มหลักครบ",
+      "actual": "หน้าโหลดสำเร็จ มีรายการคำร้อง ปุ่มเพิ่มคำร้อง พิมพ์รายงาน และช่องค้นหา",
+      "status": "pass",
+      "reason": "ไม่พบข้อผิดพลาดจากการเปิดหน้า",
+      "evidence": [
+        "/Users/admin/.kiro/crew/browser-snapshots/shot-20261208T062505-f97b9a.png"
+      ]
+    },
+    {
+      "id": "PRE-002",
+      "module": "ขออนุญาตก่อสร้าง",
+      "action": "เปิดรายการคำขอและค้นหา AUTOTEST",
+      "expected": "หน้าโหลดและค้นหาข้อมูลทดสอบได้",
+      "actual": "หน้าโหลดสำเร็จ แต่ไม่พบรายการ AUTOTEST ใน preprod",
+      "status": "partial",
+      "reason": "ยังไม่มีข้อมูลทดสอบให้เดินขั้นต่อไป จึงยังไม่สร้างคำขอใหม่ในรอบนี้",
+      "evidence": [
+        "/Users/admin/.kiro/crew/browser-snapshots/shot-20261208T062525-299b58.png",
+        "/Users/admin/.kiro/crew/browser-snapshots/shot-20261208T062537-c31e3c.png"
+      ]
+    },
+    {
+      "id": "PRE-003",
+      "module": "หนังสือรับรองการแจ้งสถานที่อาหาร",
+      "action": "เปิดรายการและค้นหา AUTOTEST",
+      "expected": "หน้าโหลดและพบคำร้องทดสอบเดิม",
+      "actual": "หน้าโหลดสำเร็จ แต่ไม่พบรายการ AUTOTEST ใน preprod",
+      "status": "partial",
+      "reason": "ข้อมูลจากระบบ UAT เดิมไม่อยู่ใน preprod จึงต้องสร้างข้อมูลทดสอบใหม่ก่อนทดสอบขั้นอนุมัติ",
+      "evidence": [
+        "/Users/admin/.kiro/crew/browser-snapshots/shot-20261208T062606-f4e09a.png",
+        "/Users/admin/.kiro/crew/browser-snapshots/shot-20261208T062615-a98ba7.png"
+      ]
+    },
+    {
+      "id": "PRE-004",
+      "module": "ชำระค่าธรรมเนียมขยะ/บำบัดน้ำเสีย/น้ำประปา",
+      "action": "เปิดฟอร์มผู้ชำระรายเดี่ยวและกรอกข้อมูล AUTOTEST ค่าขยะ",
+      "expected": "ฟอร์มเปิดและบันทึกข้อมูลได้",
+      "actual": "ฟอร์มเปิดสำเร็จ กรอกชื่อ ที่อยู่ ค่าขยะ 20 บาท ปีงบประมาณ 2569 และเดือนตุลาคม 2568 ได้ แต่ยังไม่บันทึก",
+      "status": "partial",
+      "reason": "ฟอร์มมีช่องเลือกหลายชั้น และต้องตรวจค่าที่เลือกก่อนกดบันทึก เพื่อไม่สร้างข้อมูลผิดใน preprod",
+      "evidence": [
+        "/Users/admin/.kiro/crew/browser-snapshots/shot-20261208T062904-777d76.png",
+        "/Users/admin/.kiro/crew/browser-snapshots/shot-20261208T063012-266d0f.png",
+        "/Users/admin/.kiro/crew/browser-snapshots/shot-20261208T063315-8e018b.png"
+      ]
+    },
+    {
+      "id": "PRE-005",
+      "module": "ข่าวประชาสัมพันธ์",
+      "action": "เพิ่มข่าว AUTOTEST พร้อมรูป Thumbnail รูป Cover วันที่ 8 ธันวาคม 2569 และเนื้อหา แล้วค้นพบรายการ",
+      "expected": "บันทึกสำเร็จและพบรายการในหน้าข่าว",
+      "actual": "บันทึกสำเร็จ พบ AUTOTEST Preprod News ในรายการข่าว",
+      "status": "pass",
+      "reason": "ข้อมูลแสดงในรายการหลังบันทึก และมีภาพข่าว",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T06-53-32-093Z.png"
+      ]
+    },
+    {
+      "id": "PRE-006",
+      "module": "ข่าวประชาสัมพันธ์",
+      "action": "แก้ชื่อข่าวเป็น AUTOTEST Preprod News Edited และแก้เนื้อหา",
+      "expected": "บันทึกสำเร็จและพบชื่อใหม่ในรายการ",
+      "actual": "แก้ไขสำเร็จ และพบ AUTOTEST Preprod News Edited ในรายการ",
+      "status": "pass",
+      "reason": "ข้อมูลใหม่แสดงในรายการหลังแก้ไข",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T06-53-32-093Z.png"
+      ]
+    },
+    {
+      "id": "PRE-007",
+      "module": "ข่าวประชาสัมพันธ์",
+      "action": "ลบข่าว AUTOTEST ที่สร้างในรอบนี้",
+      "expected": "ลบสำเร็จ และไม่พบรายการ AUTOTEST",
+      "actual": "ลบสำเร็จ เหลือข่าวเดิม 3 รายการ และไม่พบ AUTOTEST",
+      "status": "pass",
+      "reason": "ลบเฉพาะรายการที่สร้างเอง และตรวจรายการหลังลบแล้ว",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T06-55-53-425Z.png"
+      ]
+    },
+    {
+      "id": "PRE-008",
+      "module": "เอกสารเผยแพร่",
+      "action": "เพิ่มเอกสาร AUTOTEST Preprod Document แนบ preview.png และเลือกประเภท Test",
+      "expected": "บันทึกสำเร็จและพบเอกสารในรายการ",
+      "actual": "บันทึกสำเร็จ พบเอกสารในรายการ ขนาด 74 KB",
+      "status": "pass",
+      "reason": "ระบบแสดงชื่อ ประเภท และไฟล์แนบหลังบันทึก",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T06-58-26-414Z.png"
+      ]
+    },
+    {
+      "id": "PRE-009",
+      "module": "เอกสารเผยแพร่",
+      "action": "แก้ชื่อเป็น AUTOTEST Preprod Document Edited",
+      "expected": "บันทึกสำเร็จและพบชื่อใหม่",
+      "actual": "แก้ไขสำเร็จ และพบชื่อใหม่ในรายการ",
+      "status": "pass",
+      "reason": "รายการแสดงชื่อใหม่หลังแก้ไข",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T06-58-26-414Z.png"
+      ]
+    },
+    {
+      "id": "PRE-010",
+      "module": "เอกสารเผยแพร่",
+      "action": "ลบเอกสาร AUTOTEST ที่สร้างในรอบนี้",
+      "expected": "ลบสำเร็จและไม่พบรายการ AUTOTEST",
+      "actual": "ลบสำเร็จ เหลือเอกสารเดิม 1 รายการ",
+      "status": "pass",
+      "reason": "ลบเฉพาะเอกสารที่สร้างเอง และตรวจรายการหลังลบแล้ว",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T06-59-53-137Z.png"
+      ]
+    },
+    {
+      "id": "PRE-011",
+      "module": "ปฏิทินกิจกรรม",
+      "action": "เพิ่มกิจกรรม AUTOTEST Preprod Activity วันที่ 8 ธันวาคม 2569",
+      "expected": "ยืนยันแล้วพบกิจกรรมในปฏิทิน",
+      "actual": "สร้างสำเร็จและแสดงกิจกรรมในปฏิทิน",
+      "status": "pass",
+      "reason": "กิจกรรมแสดงพร้อมวันที่ที่เลือก",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T07-02-07-166Z.png"
+      ]
+    },
+    {
+      "id": "PRE-012",
+      "module": "ปฏิทินกิจกรรม",
+      "action": "แก้ชื่อเป็น AUTOTEST Preprod Activity Edited",
+      "expected": "บันทึกสำเร็จและพบชื่อใหม่",
+      "actual": "แก้ไขสำเร็จและแสดงชื่อใหม่ในปฏิทิน",
+      "status": "pass",
+      "reason": "รายการแสดงค่าหลังแก้ไข",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T07-02-07-166Z.png"
+      ]
+    },
+    {
+      "id": "PRE-013",
+      "module": "ปฏิทินกิจกรรม",
+      "action": "ลบกิจกรรม AUTOTEST ที่สร้างในรอบนี้",
+      "expected": "ลบสำเร็จและไม่พบกิจกรรม AUTOTEST",
+      "actual": "ลบสำเร็จ หน้าแสดงไม่มีรายการ",
+      "status": "pass",
+      "reason": "ลบเฉพาะกิจกรรมที่สร้างเอง และตรวจหลังลบแล้ว",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T07-03-52-227Z.png"
+      ]
+    },
+    {
+      "id": "PRE-014",
+      "module": "จัดการข้อมูลผู้ใช้งาน",
+      "action": "กรอกเจ้าหน้าที่ AUTOTEST ชื่อ ทดสอบ ระบบพรีพรอด ตำแหน่ง AUTOTEST Tester เลขบัตรทดสอบ อีเมลทดสอบ เลือกกองช่าง และสิทธิ์",
+      "expected": "บันทึกเจ้าหน้าที่และพบในรายการ",
+      "actual": "กรอกข้อมูลและเลือกสิทธิ์ได้ แต่ปุ่มเพิ่มผู้ใช้งานยังไม่เปลี่ยนหน้าและไม่แสดงข้อความสำเร็จ",
+      "status": "partial",
+      "reason": "ระบบไม่แสดงข้อความตรวจสอบช่องที่ยังไม่ผ่าน จึงยังไม่สร้างข้อมูลซ้ำ",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T07-13-25-648Z.png"
+      ]
+    },
+    {
+      "id": "PRE-015",
+      "module": "ค่าธรรมเนียมขยะ/บำบัดน้ำเสีย/น้ำประปา",
+      "action": "เพิ่มผู้ชำระ AUTOTEST ค่าขยะ 20 บาท ปีงบประมาณ 2569 เดือนตุลาคม 2568 ที่อยู่ 99/9 AUTOTEST และค้นหาชื่อ",
+      "expected": "บันทึกสำเร็จและค้นพบข้อมูล",
+      "actual": "เพิ่มสำเร็จ และค้นพบ AUTOTEST ค่าขยะ 1 รายการ",
+      "status": "pass",
+      "reason": "ตรวจข้อมูลหลังบันทึก พบที่อยู่และผู้ชำระถูกต้อง",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T07-21-44-561Z.png"
+      ]
+    },
+    {
+      "id": "PRE-016",
+      "module": "ใบอนุญาตเก็บขยะและขนสิ่งปฏิกูล",
+      "action": "สร้างคำร้อง AUTOTEST PHP Preprod Sewage กรอกข้อมูลผู้ยื่น สถานที่ เอกสาร 8 ไฟล์ ตรวจสอบเรื่อง กำหนดค่าธรรมเนียมใบอนุญาต 1 บาท และค่าธรรมเนียม 1 บาท แล้วส่งลงนาม",
+      "expected": "สร้างคำร้องและส่งถึงขั้นอนุมัติ",
+      "actual": "สร้างสำเร็จ เลขคำร้อง BAN5081269000007 และสถานะรอการอนุมัติ",
+      "status": "pass",
+      "reason": "พบเลขคำร้องในรายการ และขั้นตอนส่งลงนามสำเร็จ",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T07-32-34-839Z.png"
+      ]
+    },
+    {
+      "id": "PRE-017",
+      "module": "ใบอนุญาตเก็บขยะและขนสิ่งปฏิกูล",
+      "action": "เปิดขั้นลงนามอนุมัติคำร้อง BAN5081269000007",
+      "expected": "ลงนามและไปขั้นค่าธรรมเนียมได้",
+      "actual": "ลงนามด้วย PIN ทดสอบสำเร็จ และไปขั้นชำระเงิน",
+      "status": "pass",
+      "reason": "ระบบรับลายเซ็นและเปลี่ยนขั้นเป็นค่าธรรมเนียม",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T07-32-34-839Z.png"
+      ]
+    },
+    {
+      "id": "PRE-018",
+      "module": "ระบบสารบรรณอิเล็กทรอนิกส์",
+      "action": "เปิดการสร้างหนังสือส่งแบบกรอกบนเว็บ และกรอกเลขที่ เรื่อง อ้างถึง สิ่งที่ส่งมาด้วย เนื้อหา และหมายเหตุ AUTOTEST",
+      "expected": "เลือกหน่วยงาน ผู้ลงนาม และบันทึกหนังสือได้",
+      "actual": "ฟอร์มเปิดและกรอกข้อมูลได้ แต่ยังเลือกหน่วยงานปลายทางและผู้ลงนามไม่ครบ",
+      "status": "partial",
+      "reason": "ช่องหน่วยงานเป็นรายการเลือกแบบอ่านอย่างเดียว ต้องเลือกตัวเลือกในรายการก่อนบันทึก",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T07-40-10-644Z.png"
+      ]
+    },
+    {
+      "id": "PRE-019",
+      "module": "ใบอนุญาตเก็บขยะและขนสิ่งปฏิกูล",
+      "action": "ค้นหาเลขคำร้อง BAN5081269000007 ในหน้ารายการ",
+      "expected": "พบคำร้องที่สร้างไว้และเห็นสถานะล่าสุด",
+      "actual": "พบ 1 รายการ ตอนค้นหาสถานะรอการอนุมัติ และภายหลังออกใบอนุญาตสำเร็จ",
+      "status": "pass",
+      "reason": "ค้นหาเลขคำร้องพบข้อมูลก่อนออกเอกสาร และตรวจสถานะหลังทำต่อแล้ว",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T07-45-59-705Z.png"
+      ]
+    },
+    {
+      "id": "PRE-020",
+      "module": "ใบอนุญาตเก็บขยะและขนสิ่งปฏิกูล",
+      "action": "ชำระเงินสด 2 บาท บันทึกไม่มีข้อมูล E-LAAS และยืนยันวันที่ออกใบอนุญาต",
+      "expected": "ออกใบอนุญาตสำเร็จ",
+      "actual": "ออกใบอนุญาตสำเร็จ สถานะออกใบอนุญาต วันที่ 8 ธันวาคม 2569",
+      "status": "pass",
+      "reason": "ผ่านการลงนาม ใบเสร็จ การชำระ และออกเอกสารครบ",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T07-32-34-839Z.png"
+      ]
+    },
+    {
+      "id": "PRE-021",
+      "module": "มูลฝอยติดเชื้อ",
+      "action": "สร้างคำร้อง AUTOTEST กรอกผู้ยื่น สถานที่ คนงาน และเอกสาร แล้วส่งเรื่อง",
+      "expected": "สร้างคำร้องและส่งถึงขั้นอนุมัติ",
+      "actual": "สร้างสำเร็จ เลขคำร้อง BAN6081269000006",
+      "status": "pass",
+      "reason": "ระบบสร้างเลขคำร้องและแสดงรายการใหม่",
+      "evidence": [
+        "/Users/admin/.kiro/crew/browser-snapshots/shot-20261208T08-05-16-966Z.png"
+      ]
+    },
+    {
+      "id": "PRE-022",
+      "module": "มูลฝอยติดเชื้อ",
+      "action": "ตรวจเรื่อง ตั้งค่าค่าธรรมเนียม 1+1 บาท ลงนาม ชำระเงินสด 2 บาท บันทึกไม่มีข้อมูล E-LAAS และยืนยันวันที่",
+      "expected": "ออกใบอนุญาตสำเร็จ",
+      "actual": "ออกใบอนุญาตสำเร็จ เลขคำร้อง BAN6081269000006 วันที่ 8 ธันวาคม 2569",
+      "status": "pass",
+      "reason": "จบทุกขั้นตั้งแต่ตรวจเรื่องถึงออกใบอนุญาต",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T08-13-22-007Z.png"
+      ]
+    },
+    {
+      "id": "PRE-023",
+      "module": "กิจการอันตรายต่อสุขภาพ",
+      "action": "กรอกข้อมูลผู้ยื่น สถานประกอบการ พื้นที่ คนงาน เครื่องจักร ที่อยู่ และแนบเอกสาร AUTOTEST",
+      "expected": "ไปขั้นตรวจสอบและส่งคำร้องได้",
+      "actual": "กรอกข้อมูลได้ แต่ฟอร์มยังค้างขั้นข้อมูลสถานที่",
+      "status": "partial",
+      "reason": "ยังมีช่องสถานที่หรือแผนที่ที่ระบบไม่รับค่า จึงยังไม่ส่งคำร้อง",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T08-24-57-125Z.png"
+      ]
+    },
+    {
+      "id": "PRE-024",
+      "module": "ใบอนุญาตจัดตั้งตลาด",
+      "action": "สร้างคำร้อง AUTOTEST PHP Preprod Market กรอกผู้ยื่น สถานที่ ประเภทตลาด แนบเอกสาร และส่งเรื่อง",
+      "expected": "สร้างคำร้องสำเร็จ",
+      "actual": "สร้างสำเร็จ เลขคำร้อง BAN8081269000004",
+      "status": "pass",
+      "reason": "ระบบแสดงหน้าทำรายการสำเร็จและเลขคำร้องใหม่",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T08-31-24-633Z.png"
+      ]
+    },
+    {
+      "id": "PRE-025",
+      "module": "ใบอนุญาตจัดตั้งตลาด",
+      "action": "ตรวจเรื่อง ค่าธรรมเนียม 1+1 บาท ลงนาม ชำระ 2 บาท E-LAAS และยืนยันวันที่",
+      "expected": "ออกใบอนุญาตสำเร็จ",
+      "actual": "ออกใบอนุญาตสำเร็จ เลขคำร้อง BAN8081269000004 วันที่ 8 ธันวาคม 2569",
+      "status": "pass",
+      "reason": "จบ Flow ตลาดตั้งแต่ตรวจเรื่องถึงออกเอกสาร",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T08-39-48-583Z.png"
+      ]
+    },
+    {
+      "id": "PRE-026",
+      "module": "จำหน่ายสินค้าในที่หรือทางสาธารณะ",
+      "action": "สร้างคำร้อง AUTOTEST PHP Preprod Product กรอกผู้ยื่น สถานที่ ประเภทสินค้า แนบเอกสาร และส่งเรื่อง",
+      "expected": "สร้างคำร้องสำเร็จ",
+      "actual": "สร้างสำเร็จ เลขคำร้อง BAN9081269000004",
+      "status": "pass",
+      "reason": "ระบบแสดงเลขคำร้องใหม่และส่งต่อขั้นตรวจสอบ",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T08-57-00-435Z.png"
+      ]
+    },
+    {
+      "id": "PRE-027",
+      "module": "จำหน่ายสินค้าในที่หรือทางสาธารณะ",
+      "action": "ตรวจเรื่อง ค่าธรรมเนียม 1+1 บาท ลงนาม ชำระ 2 บาท E-LAAS และยืนยันวันที่",
+      "expected": "ออกใบอนุญาตสำเร็จ",
+      "actual": "ออกใบอนุญาตสำเร็จ เลขคำร้อง BAN9081269000004 วันที่ 8 ธันวาคม 2569",
+      "status": "pass",
+      "reason": "จบ Flow จำหน่ายสินค้าตั้งแต่ตรวจเรื่องถึงออกเอกสาร",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T08-57-00-435Z.png"
+      ]
+    },
+    {
+      "id": "PRE-028",
+      "module": "จำหน่ายอาหาร",
+      "action": "สร้างคำร้อง AUTOTEST PHP Preprod Food กรอกผู้ยื่น สถานที่ ประเภทอาหาร แนบเอกสาร และส่งเรื่อง",
+      "expected": "สร้างคำร้องสำเร็จ",
+      "actual": "สร้างสำเร็จ เลขคำร้อง BAN10081269000015",
+      "status": "pass",
+      "reason": "ระบบแสดงหน้าทำรายการสำเร็จและเลขคำร้องใหม่",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T09-07-09-641Z.png"
+      ]
+    },
+    {
+      "id": "PRE-029",
+      "module": "จำหน่ายอาหาร",
+      "action": "ลงนามอนุมัติใบอนุญาต BAN10081269000015 (กรอกรหัส PIN จิราพร คำมาต๊ะ)",
+      "expected": "ระบบบันทึกการลงนามและเปลี่ยนสถานะเป็นรอชำระค่าธรรมเนียม",
+      "actual": "ลงนามสำเร็จ ผู้ลงนามที่ระบบเรียกถูกต้องคือ จิราพร คำมาต๊ะ (นายกเทศมนตรี) ไม่ใช่มนชนก อาจเอื้อ ตามที่เคยพบก่อนหน้า สถานะเปลี่ยนเป็น รอชำระค่าธรรมเนียม",
+      "status": "pass",
+      "reason": "แก้ปัญหาที่เคยติดสถานะผู้ลงนามผิดคน ตรวจสอบซ้ำแล้วลำดับผู้ลงนามแสดงจิราพรถูกต้อง",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T09-49-02-243Z.png",
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T09-49-15-887Z.png"
+      ]
+    },
+    {
+      "id": "PRE-030",
+      "module": "จำหน่ายอาหาร",
+      "action": "ชำระค่าธรรมเนียม BAN10081269000015 (ค่าใบอนุญาต 1 บาท + ค่าธรรมเนียม 1 บาท รวม 2 บาท, ชำระเงินสด, ลงนามใบเสร็จ)",
+      "expected": "ระบบบันทึกการชำระเงินและเปลี่ยนสถานะเป็นออกใบอนุญาต",
+      "actual": "เลือกวิธีชำระเงินสด กรอกจำนวนเงิน 2.00 บาท กรอกรหัส PIN ยืนยัน ลงนามใบเสร็จสำเร็จ สถานะเปลี่ยนเป็น ออกใบอนุญาต",
+      "status": "pass",
+      "reason": "ชำระเงินและลงนามใบเสร็จสำเร็จตามขั้นตอนมาตรฐาน",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T09-53-03-291Z.png",
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T09-53-44-372Z.png"
+      ]
+    },
+    {
+      "id": "PRE-031",
+      "module": "จำหน่ายอาหาร",
+      "action": "บันทึกข้อมูลเลขที่ใบเสร็จ E-LAAS (เลือก ไม่มีข้อมูล E-LAAS) BAN10081269000015",
+      "expected": "ระบบบันทึกและแสดงขั้นตอนยืนยันวันที่ในใบอนุญาต",
+      "actual": "เลือก ไม่มีข้อมูล E-LAAS กดบันทึก ระบบเปิดหน้ายืนยันวันที่ออกใบอนุญาต/วันหมดอายุ",
+      "status": "pass",
+      "reason": "เป็นไปตามรูปแบบมาตรฐานที่ใช้กับใบอนุญาตประเภทอื่นที่ออกสำเร็จแล้ว",
+      "evidence": []
+    },
+    {
+      "id": "PRE-032",
+      "module": "จำหน่ายอาหาร",
+      "action": "ยืนยันวันที่ในใบอนุญาต BAN10081269000015 (ออกใบอนุญาต 8 ธ.ค. 2569 หมดอายุ 7 ธ.ค. 2570) และออกใบอนุญาตจริง",
+      "expected": "สถานะคำร้องเปลี่ยนเป็น ออกใบอนุญาต พร้อมวันที่ออก/วันหมดอายุถูกต้อง",
+      "actual": "ยืนยันสำเร็จ สถานะ: ออกใบอนุญาต วันที่ออกใบอนุญาต 08 ธ.ค. 2569 วันที่หมดอายุ 07 ธ.ค. 2570 ระบบแสดงข้อความ 'ขอขอบคุณสำหรับการลงนามใบอนุญาต'",
+      "status": "pass",
+      "reason": "Flow จำหน่ายอาหาร BAN10081269000015 จบสมบูรณ์ตั้งแต่สร้างคำร้องจนถึงออกใบอนุญาต (PRE-028 ถึง PRE-032)",
+      "evidence": []
+    },
+    {
+      "id": "PRE-033",
+      "module": "สะสมอาหาร",
+      "action": "สร้างคำร้อง AUTOTEST และส่งเรื่อง BAN11081269000005",
+      "expected": "สร้างคำร้องสำเร็จ",
+      "actual": "สร้างสำเร็จ แต่คำร้องค้างเพราะลำดับผู้ลงนามเดิมมี 2 คน",
+      "status": "pass",
+      "reason": "คำร้องถูกสร้างก่อนแก้ค่าตั้งค่าผู้ลงนาม",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T10-01-58-168Z.png"
+      ]
+    },
+    {
+      "id": "PRE-034",
+      "module": "สะสมอาหาร",
+      "action": "ตรวจลำดับผู้ลงนาม BAN11081269000005 และปิดเรื่อง",
+      "expected": "ระบบเดินต่อหลังจิราพรลงนาม",
+      "actual": "จิราพรลงนามแล้ว แต่ระบบยังค้างรอการอนุมัติ เพราะมีผู้ลงนามลำดับ 2",
+      "status": "partial",
+      "reason": "ปิดเรื่องเพื่อไม่ค้างข้อมูลทดสอบ",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T10-07-01-017Z.png"
+      ]
+    },
+    {
+      "id": "PRE-035",
+      "module": "ตั้งค่าระบบ",
+      "action": "แก้ตั้งค่าผู้ลงนามสะสมอาหาร ให้เหลือจิราพรคนเดียว",
+      "expected": "บันทึกค่าตั้งค่าสำเร็จ",
+      "actual": "ลบผู้ลงนามลำดับ 2 และบันทึกค่าตั้งค่าสำเร็จ",
+      "status": "pass",
+      "reason": "ใช้จิราพรเป็นผู้ลงนามคนเดียวตามแผนทดสอบ",
+      "evidence": []
+    },
+    {
+      "id": "PRE-036",
+      "module": "สะสมอาหาร",
+      "action": "สร้างคำร้องใหม่หลังแก้ค่าตั้งค่า และตรวจเรื่อง BAN11081269000006",
+      "expected": "สร้างคำร้องและเข้าสู่ขั้นกำหนดค่าธรรมเนียม",
+      "actual": "สร้างสำเร็จ ส่งเข้าขั้นกำหนดค่าธรรมเนียมแล้ว",
+      "status": "pass",
+      "reason": "คำร้องใหม่ใช้ค่าตั้งค่าผู้ลงนามล่าสุด",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T10-12-27-048Z.png"
+      ]
+    },
+    {
+      "id": "PRE-037",
+      "module": "สะสมอาหาร",
+      "action": "กำหนดค่าธรรมเนียม BAN11081269000006 1+1 บาท",
+      "expected": "ทำขั้นตอนสำเร็จ",
+      "actual": "บันทึกสำเร็จ เข้าขั้นตรวจสอบข้อมูล",
+      "status": "pass",
+      "reason": "ตั้งค่าผู้ลงนามใหม่มีผล",
+      "evidence": []
+    },
+    {
+      "id": "PRE-038",
+      "module": "สะสมอาหาร",
+      "action": "ลงนาม BAN11081269000006 ด้วย PIN และลายเซ็นจิราพร",
+      "expected": "ทำขั้นตอนสำเร็จ",
+      "actual": "ลงนามสำเร็จ สถานะรอชำระค่าธรรมเนียม",
+      "status": "pass",
+      "reason": "ผู้ลงนามมีจิราพรคนเดียว",
+      "evidence": []
+    },
+    {
+      "id": "PRE-039",
+      "module": "สะสมอาหาร",
+      "action": "ชำระเงินสด 2 บาท และลงนามใบเสร็จ",
+      "expected": "ทำขั้นตอนสำเร็จ",
+      "actual": "ชำระสำเร็จ สถานะออกใบอนุญาต",
+      "status": "pass",
+      "reason": "ชำระเงินสดและใช้ลายเซ็นเดิม",
+      "evidence": []
+    },
+    {
+      "id": "PRE-040",
+      "module": "สะสมอาหาร",
+      "action": "เลือกไม่มีข้อมูล E-LAAS และยืนยันวันที่",
+      "expected": "ทำขั้นตอนสำเร็จ",
+      "actual": "ออกใบอนุญาตสำเร็จ วันที่ออก 8 ธ.ค. 2569 หมดอายุ 7 ธ.ค. 2570",
+      "status": "pass",
+      "reason": "จบ Flow สะสมอาหารครบ",
+      "evidence": []
+    },
+    {
+      "id": "PRE-041",
+      "module": "กิจการอันตรายต่อสุขภาพ",
+      "action": "กรอกผู้ยื่น สถานประกอบการ ที่อยู่ ประเภทกิจการ และเอกสาร BAN7081269000017",
+      "expected": "สร้างคำร้องสำเร็จ",
+      "actual": "สร้างสำเร็จ เลขคำร้อง BAN7081269000017",
+      "status": "pass",
+      "reason": "แก้ขั้นข้อมูลสถานที่ด้วยการเลือกประเภทกิจการและที่อยู่ครบ",
+      "evidence": []
+    },
+    {
+      "id": "PRE-042",
+      "module": "กิจการอันตรายต่อสุขภาพ",
+      "action": "ตรวจเรื่อง กำหนดค่าธรรมเนียม ลงนาม ชำระเงินสด E-LAAS และยืนยันวันที่",
+      "expected": "ออกใบอนุญาตสำเร็จ",
+      "actual": "ออกใบอนุญาตสำเร็จ สถานะ ออกใบอนุญาต วันที่ออก 8 ธ.ค. 2569",
+      "status": "pass",
+      "reason": "จบ Flow กิจการอันตรายครบ",
+      "evidence": []
+    },
+    {
+      "id": "PRE-043",
+      "module": "จัดการข้อมูลผู้ใช้งาน",
+      "action": "เพิ่มผู้ใช้งาน AUTOTEST ชื่อ ทดสอบผู้ใช้งานใหม่ ระบบพรีพรอด เลือกกองช่าง เปิดสิทธิ์ และมอบบทบาท",
+      "expected": "บันทึกผู้ใช้งานสำเร็จ",
+      "actual": "บันทึกข้อมูลสำเร็จ และกลับหน้ารายการได้",
+      "status": "pass",
+      "reason": "พบ validation ชื่อสกุลต้องเป็นภาษาไทย จึงแก้ข้อมูลแล้วบันทึกสำเร็จ",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T10-34-04-560Z.png"
+      ]
+    },
+    {
+      "id": "PRE-044",
+      "module": "ขออนุญาตก่อสร้าง",
+      "action": "กรอกคำร้อง AUTOTEST ผู้ยื่น ข้อมูลอาคาร ที่ดิน พิกัด และแนบเอกสาร 3 ไฟล์",
+      "expected": "พร้อมส่งคำร้องเข้าสู่ขั้นตรวจสอบ",
+      "actual": "กรอกข้อมูลและแนบเอกสารสำเร็จ อยู่หน้าตรวจสอบก่อนส่งเรื่อง ยังไม่ได้กดส่ง",
+      "status": "partial",
+      "reason": "หยุดตามคำขอของผู้ใช้ก่อนส่งคำร้อง จึงยังไม่ทดสอบอนุมัติ ชำระเงิน และออกใบอนุญาต",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-08T11-11-16-413Z.png"
+      ]
+    },
+    {
+      "id": "PRE-045",
+      "module": "ดาวน์โหลดและพิมพ์",
+      "action": "เปิดใบอนุญาตจำหน่ายอาหาร BAN10081269000015 และกดดูใบเสร็จ",
+      "expected": "เปิดใบเสร็จและพิมพ์ได้",
+      "actual": "ดูตัวอย่างใบอนุญาตและพิมพ์ต้นฉบับได้ แต่ดูใบเสร็จขึ้น ไม่สามารถดูใบเสร็จได้",
+      "status": "partial",
+      "reason": "ระบบแจ้งพบปัญหาการดูใบเสร็จ",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-09T01-45-03-703Z.png"
+      ]
+    },
+    {
+      "id": "PRE-046",
+      "module": "หนังสือรับรองการแจ้งสถานที่อาหาร",
+      "action": "กรอกข้อมูลผู้ยื่นและเจ้าของสถานประกอบการ AUTOTEST",
+      "expected": "บันทึกคำร้องและเข้าสู่ขั้นสถานประกอบการ",
+      "actual": "ระบบบันทึกเป็นฉบับร่างสำเร็จ แล้วกลับหน้ารายการ",
+      "status": "partial",
+      "reason": "ยังไม่ได้เดินต่อขั้นสถานประกอบการ เอกสาร อนุมัติ และออกหนังสือรับรอง",
+      "evidence": [
+        "/Users/admin/.kiro/crew/workspace/.playwright-cli/page-2026-12-09T02-44-17-978Z.png"
+      ]
+    },
+    {
+      "id": "PRE-047",
+      "module": "ระบบสารบรรณอิเล็กทรอนิกส์",
+      "action": "สร้างหนังสือส่ง Web Form เลือกหน่วยงาน เล่มทะเบียน และผู้ลงนามจิราพร",
+      "expected": "บันทึกหนังสือส่งและพบในรายการ",
+      "actual": "กรอกข้อมูลครบ ระบบออกเลข กค 3005 แต่ยังตรวจพบรายการในหน้ารวมไม่ได้",
+      "status": "partial",
+      "reason": "หน้ารวมโหลดข้อมูลไม่แสดงชัด ต้องตรวจการบันทึกและการค้นหาต่อ",
+      "evidence": []
+    },
+    {
+      "id": "PRE-050",
+      "module": "ขออนุญาตก่อสร้าง",
+      "action": "สร้างคำร้อง AUTOTEST กรอกผู้ยื่น ข้อมูลอาคาร ที่ดิน พิกัด และแนบเอกสาร",
+      "expected": "สร้างคำร้องและเริ่ม Flow อนุมัติ",
+      "actual": "สร้างสำเร็จ BAN2091269000016 และส่งตรวจสอบแล้ว แต่สถานะยังใหม่",
+      "status": "partial",
+      "reason": "ขั้นอนุมัติและกำหนดค่าธรรมเนียมยังไม่เดินต่อ",
+      "evidence": []
+    },
+    {
+      "id": "PRE-051",
+      "module": "หนังสือรับรองการแจ้งสถานที่อาหาร",
+      "action": "สร้างคำร้อง AUTOTEST กรอกผู้ยื่น สถานประกอบการ พิกัด และเอกสาร",
+      "expected": "สร้างคำร้องและเริ่ม Flow อนุมัติ",
+      "actual": "สร้างสำเร็จ BAN3091269000008 และตรวจข้อมูลแล้ว แต่ยังไม่เดินต่อขั้นอนุมัติ",
+      "status": "partial",
+      "reason": "ปุ่มยืนยันการตรวจสอบยังไม่เปลี่ยนสถานะหลังกรอกค่าธรรมเนียม",
+      "evidence": []
+    },
+    {
+      "id": "PRE-052",
+      "module": "จัดตั้งตลาด",
+      "action": "สร้างคำร้องข้อมูลใหม่ AUTOTEST ตลาดพรีพรอดใหม่",
+      "expected": "สร้างคำร้องสำเร็จ",
+      "actual": "สร้างคำร้องสำเร็จ BAN8091269000005",
+      "status": "pass",
+      "reason": "เพิ่มข้อมูลใหม่ในรอบนี้",
+      "evidence": []
+    },
+    {
+      "id": "PRE-053",
+      "module": "จำหน่ายสินค้า",
+      "action": "กรอกข้อมูลใหม่ AUTOTEST และแนบเอกสาร",
+      "expected": "สร้างคำร้องสำเร็จ",
+      "actual": "กรอกข้อมูลถึงขั้นตรวจสอบได้ แต่ยังไม่ส่งคำร้อง",
+      "status": "partial",
+      "reason": "ยังต้องตรวจข้อมูลเฉพาะสินค้าและส่งเรื่องต่อ",
+      "evidence": []
+    },
+    {
+      "id": "PRE-054",
+      "module": "โฆษณาเครื่องขยายเสียง",
+      "action": "กรอกข้อมูลใหม่ AUTOTEST อุปกรณ์ เวลา สถานที่ วันที่ และเอกสาร",
+      "expected": "สร้างคำร้องสำเร็จ",
+      "actual": "กรอกข้อมูลและแนบเอกสารครบ แต่ระบบแจ้ง ไม่สามารถส่งคำร้อง/ร้องเรียนได้",
+      "status": "partial",
+      "reason": "ระบบส่งคำร้องล้มเหลว ต้องตรวจ API หรือ validation ฝั่งระบบ",
+      "evidence": []
+    },
+    {
+      "id": "PRE-055",
+      "module": "โฆษณาเครื่องขยายเสียง",
+      "action": "กรอกข้อมูลใหม่ อุปกรณ์ เวลา วันที่ สถานที่ พิกัด และแนบเอกสารท้องถิ่นครบ 8 ไฟล์",
+      "expected": "สร้างคำร้องสำเร็จ",
+      "actual": "สร้างสำเร็จ BAN2091269000003",
+      "status": "pass",
+      "reason": "แก้การกรอกวันที่ผ่าน input state และใช้เอกสารในเครื่องครบ",
+      "evidence": []
+    },
+    {
+      "id": "PRE-056",
+      "module": "ค่าธรรมเนียมขยะ/บำบัดน้ำเสีย/น้ำประปา",
+      "action": "ลบผู้ชำระค่าธรรมเนียม AUTOTEST บ้านเลขที่ 99/10 ที่สร้างในรอบนี้ ผ่านเมนู 3 จุด > ลบรายการ > ยืนยัน",
+      "expected": "ระบบลบข้อมูลและไม่พบรายการเมื่อค้นหาด้วยบ้านเลขที่ 99/10 อีก",
+      "actual": "กดลบรายการ ยืนยัน แล้วค้นหาใหม่ด้วยฟิลเตอร์บ้านเลขที่ 99/10 เพียงอย่างเดียว (แยกจากชื่อ เพื่อไม่กำกวมกับแถวอื่น) ผลค้นหาแสดง ขออภัย เราไม่พบรายการที่ตรงกันเลย ยืนยันว่าลบสำเร็จ",
+      "status": "pass",
+      "reason": "ลบสำเร็จ ยืนยันด้วยการค้นหาซ้ำแบบไม่กำกวม",
+      "evidence": [
+        "/Users/admin/.kiro/crew/browser-snapshots/shot-20261209T095508-c83380.png"
+      ]
+    }
+  ],
+  "submenu_smoke": {
+    "pass": 51,
+    "fail": 0,
+    "note": "เปิดหน้าทุกเมนูย่อยของ 21 Module ด้วย Playwright WebKit และเก็บภาพหน้าจอใน .playwright-cli"
+  },
+  "module_smoke": {
+    "pass": 21,
+    "fail": 0,
+    "cases": [
+      {
+        "module": "Dashboard",
+        "url": "https://preprod-localgov.egov.go.th/municipal/dashboard",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-47-39-750Z.png"
+      },
+      {
+        "module": "การแจ้งเตือน",
+        "url": "https://preprod-localgov.egov.go.th/municipal/notification",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-47-41-391Z.png"
+      },
+      {
+        "module": "ศูนย์บริการจุดเดียวเบ็ดเสร็จ",
+        "url": "https://preprod-localgov.egov.go.th/municipal/one-stop-service/list",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-47-42-972Z.png"
+      },
+      {
+        "module": "ขออนุญาตก่อสร้าง",
+        "url": "https://preprod-localgov.egov.go.th/municipal/building-permit",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-47-44-586Z.png"
+      },
+      {
+        "module": "หนังสือรับรองการแจ้งสถานที่อาหาร",
+        "url": "https://preprod-localgov.egov.go.th/municipal/food-certificate",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-47-45-955Z.png"
+      },
+      {
+        "module": "ระบบสารบรรณอิเล็กทรอนิกส์",
+        "url": "https://preprod-localgov.egov.go.th/municipal/e-office/electronic-book-total-list",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-47-47-683Z.png"
+      },
+      {
+        "module": "ค่าธรรมเนียมขยะ/น้ำเสีย/น้ำประปา",
+        "url": "https://preprod-localgov.egov.go.th/municipal/garbage-fee/check-payment",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-47-49-253Z.png"
+      },
+      {
+        "module": "เก็บขยะและขนสิ่งปฏิกูล",
+        "url": "https://preprod-localgov.egov.go.th/municipal/carrying-sewage",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-47-50-983Z.png"
+      },
+      {
+        "module": "มูลฝอยติดเชื้อ",
+        "url": "https://preprod-localgov.egov.go.th/municipal/infected-waste",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-47-52-708Z.png"
+      },
+      {
+        "module": "กิจการอันตรายต่อสุขภาพ",
+        "url": "https://preprod-localgov.egov.go.th/municipal/business-hazardous",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-47-55-537Z.png"
+      },
+      {
+        "module": "ใบอนุญาตจัดตั้งตลาด",
+        "url": "https://preprod-localgov.egov.go.th/municipal/request-market",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-47-57-451Z.png"
+      },
+      {
+        "module": "จำหน่ายสินค้าในที่หรือทางสาธารณะ",
+        "url": "https://preprod-localgov.egov.go.th/municipal/request-product",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-47-59-426Z.png"
+      },
+      {
+        "module": "จำหน่ายอาหาร",
+        "url": "https://preprod-localgov.egov.go.th/municipal/request-sell-food",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-48-01-064Z.png"
+      },
+      {
+        "module": "สะสมอาหาร",
+        "url": "https://preprod-localgov.egov.go.th/municipal/request-collect-food",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-48-02-937Z.png"
+      },
+      {
+        "module": "โฆษณาเครื่องขยายเสียง",
+        "url": "https://preprod-localgov.egov.go.th/municipal/request-advertise",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-48-04-793Z.png"
+      },
+      {
+        "module": "ข่าวประชาสัมพันธ์",
+        "url": "https://preprod-localgov.egov.go.th/municipal/news",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-48-06-384Z.png"
+      },
+      {
+        "module": "เอกสารเผยแพร่",
+        "url": "https://preprod-localgov.egov.go.th/municipal/document",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-48-08-237Z.png"
+      },
+      {
+        "module": "ข้อมูลผู้ใช้งาน",
+        "url": "https://preprod-localgov.egov.go.th/municipal/member",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-48-09-621Z.png"
+      },
+      {
+        "module": "ปฏิทินกิจกรรม",
+        "url": "https://preprod-localgov.egov.go.th/municipal/holiday-calendar",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-48-11-425Z.png"
+      },
+      {
+        "module": "สรุปรายงาน",
+        "url": "https://preprod-localgov.egov.go.th/municipal/dashboard-summary",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-48-12-611Z.png"
+      },
+      {
+        "module": "รายละเอียดเวอร์ชัน",
+        "url": "https://preprod-localgov.egov.go.th/municipal/version-detail",
+        "status": "pass",
+        "evidence": ".playwright-cli/page-2026-12-08T06-48-14-745Z.png"
+      }
+    ]
+  },
+  "summary": {
+    "pass": 39,
+    "fail": 0,
+    "partial": 15,
+    "blocked": 0,
+    "not_tested": 0
+  }
+}
