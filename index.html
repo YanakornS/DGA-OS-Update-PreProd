@@ -20,18 +20,19 @@ figcaption{padding:9px;font-size:13px}.badge{font-weight:bold;margin-right:8px}
 nav{position:sticky;top:0;z-index:5;background:#214b78;color:#fff;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 8px #0002}.filterbar{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}.filterbar button{border:1px solid #b9c7d8;background:#fff;border-radius:18px;padding:8px 14px;cursor:pointer}.filterbar button.active{background:#214b78;color:#fff}.lightbox{display:none;position:fixed;inset:0;background:#000d;z-index:50;align-items:center;justify-content:center}.lightbox.open{display:flex}.lightbox img{max-width:92vw;max-height:86vh;object-fit:contain}.lightbox button{position:fixed;border:0;border-radius:50%;width:42px;height:42px;background:#fff;color:#214b78;font-size:24px;cursor:pointer}.lightbox .close{right:24px;top:24px}.lightbox .prev{left:24px}.lightbox .next{right:24px}.up{position:fixed;right:18px;bottom:18px;border:0;border-radius:50%;width:44px;height:44px;background:#214b78;color:#fff;font-size:22px;cursor:pointer}nav strong{margin-right:12px}nav a{color:#fff;text-decoration:none;background:#315b88;border-radius:22px;padding:9px 15px;font-weight:bold;font-size:14px}nav a.active,nav a:hover{background:#fff;color:#214b78}.hero{border-bottom:1px solid #d8e0ec;padding-bottom:16px}.hero h1{font-size:34px}.alert{background:#fff1f1;border-left:6px solid #c92818;border-radius:6px;padding:14px;margin:18px 0;font-weight:bold}.summary-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}.summary-card{border-radius:8px;color:#fff;text-align:center;padding:16px 8px;font-weight:bold}.summary-card b{display:block;font-size:34px;line-height:1.1}.summary-card.blue{background:#214b78}.summary-card.green{background:#38843a}.summary-card.amber{background:#bd7d1b}.summary-card.red{background:#c92818}.summary-card.gray{background:#666}@media(max-width:800px){.summary-cards{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:25px}}
 </style>
 </head>
-<body><nav><strong>Municipal QA</strong><a href="#summary">📋 สรุป</a><a href="#qa">📑 ตามหัวข้อ</a><a href="#issues">🐞 Dev เสร็จแต่ไม่ผ่าน</a><a href="#issues">⏳ ยังไม่เสร็จตามเอกสาร</a><a href="#issues">🚫 ทดสอบไม่ได้</a><a href="#images">🔁 รอบ 2</a><a href="#images">🖼️ กดเล่นจริง</a><a href="#details">📄 ผลทุกส่วน</a></nav><main>
+<body><nav><strong>DGA - Update - Preprod</strong><a href="#summary">📋 สรุป</a><a href="#qa">📑 ตามหัวข้อ</a><a href="#partial-detail">🟠 เหตุผลผ่านบางส่วน</a><a href="#fail-detail">🔴 เหตุผลไม่ผ่าน</a><a href="#pass-regression">🟢 ตรวจซ้ำแล้วผ่าน</a><a href="#issues">🐞 Dev เสร็จแต่ไม่ผ่าน</a><a href="#issues">⏳ ยังไม่เสร็จตามเอกสาร</a><a href="#issues">🚫 ทดสอบไม่ได้</a><a href="#images">🔁 รอบ 2</a><a href="#images">🖼️ กดเล่นจริง</a><a href="#details">📄 ผลทุกส่วน</a></nav><main>
 <section id="summary" class="hero">
 <h1>ผลทดสอบตามรายการ Topic / Function ที่ Dev ทำ</h1>
 <p class="meta">อ้างอิง: Municipal Preprod · Desktop · WebKit · ข้อมูล AUTOTEST · ภาพหลักฐานจากการทดสอบจริง</p>
 <div class="alert">ส่วนที่เปิดหน้าได้ครบแล้ว แต่บาง Flow ยังต้องทดสอบต่อ เช่น สารบรรณ ดาวน์โหลด พิมพ์ และก่อสร้าง/อาหาร</div>
 <p class="note">ขอบเขต: ทดสอบเฉพาะ Desktop ตามคำสั่งผู้ใช้ — ตัด Mobile viewport ออกจากขอบเขตทั้งหมด</p>
-<h2>ผลละเอียดทุกรายการที่กดและเปิดจริง (210 รายการ)</h2>
+<h2>ผลละเอียดทุกรายการที่กดและเปิดจริง (212 รายการ)</h2>
+<p class="note">อัปเดต 10 ธ.ค. 2569: ตรวจซ้ำครบทุกเคสที่ค้าง — PRE-023, PRE-045, PRE-046, PRE-004, PRE-047 ยืนยันเป็น Fail จริง; PRE-034 ตรวจแล้วเป็น Pass (ไม่ใช่บั๊ก); เพิ่ม PRE-058 เป็นบั๊กรวมของ Dropdown จังหวัด/อำเภอ/ตำบล</p>
 <div class="summary-cards">
-<div class="summary-card blue"><b>210</b>รายการที่กด/เปิด</div>
-<div class="summary-card green"><b>174</b>ผ่าน</div>
-<div class="summary-card amber"><b>36</b>ผ่านบางส่วน</div>
-<div class="summary-card red"><b>0</b>ไม่ผ่าน</div>
+<div class="summary-card blue"><b>212</b>รายการที่กด/เปิด</div>
+<div class="summary-card green"><b>175</b>ผ่าน</div>
+<div class="summary-card amber"><b>30</b>ผ่านบางส่วน</div>
+<div class="summary-card red"><b>7</b>ไม่ผ่าน</div>
 <div class="summary-card gray"><b>0</b>ไม่ได้ทดสอบ</div>
 </div>
 <p class="note">นับแบบ "1 ขั้นตอนที่กด/กรอก/ตรวจ = 1 รายการ" เหมือนรายงาน DGA และ Ananda ก่อนหน้า นับทุกครั้งที่เปิดเมนู ค้นหา กรอก ลงนาม ชำระ และออกเอกสาร เป็น 1 รายการ ไม่ใช่นับแค่จำนวนเคสทดสอบ (ออกเอกสารจริงแล้ว 7 ใบ)</p>
@@ -117,7 +118,7 @@ nav{position:sticky;top:0;z-index:5;background:#214b78;color:#fff;padding:10px 1
 <tr><td>PRE-001</td><td>ศูนย์บริการจุดเดียวเบ็ดเสร็จ</td><td>เปิดรายการ ตรวจปุ่มเพิ่มคำร้อง พิมพ์รายงาน และค้นหา</td><td>หน้าโหลดสำเร็จ และมีปุ่มหลักครบ</td><td>ไม่พบข้อผิดพลาดจากการเปิดหน้า</td><td class="pass">Pass</td></tr>
 <tr><td>PRE-002</td><td>ขออนุญาตก่อสร้าง</td><td>เปิดรายการ และค้นหา AUTOTEST</td><td>หน้าโหลดสำเร็จ แต่ไม่พบข้อมูล AUTOTEST</td><td>ยังไม่มีข้อมูลทดสอบ จึงยังไม่สร้างคำขอใหม่</td><td class="partial">Partial</td></tr>
 <tr><td>PRE-003</td><td>หนังสือรับรองการแจ้งสถานที่อาหาร</td><td>เปิดรายการ และค้นหา AUTOTEST</td><td>หน้าโหลดสำเร็จ แต่ไม่พบข้อมูล AUTOTEST</td><td>ต้องสร้างข้อมูลใหม่ ก่อนทดสอบขั้นอนุมัติ</td><td class="partial">Partial</td></tr>
-<tr><td>PRE-004</td><td>ค่าธรรมเนียมขยะ/น้ำเสีย/น้ำประปา</td><td>เปิดฟอร์มรายเดี่ยว กรอก AUTOTEST ค่าขยะ 20 บาท ปี 2569 เดือนตุลาคม 2568</td><td>กรอกข้อมูลหลักได้ แต่ยังไม่บันทึก</td><td>ต้องตรวจช่องเลือกหลายชั้น ก่อนสร้างข้อมูลผิด</td><td class="partial">Partial</td></tr>
+<tr><td>PRE-004</td><td>ค่าธรรมเนียมขยะ/น้ำเสีย/น้ำประปา</td><td>เปิดฟอร์มรายเดี่ยว กรอก AUTOTEST ค่าขยะ 20 บาท (ตรวจซ้ำ 10 ธ.ค. 2569)</td><td>กรอกข้อมูลหลักได้ แต่เลือกเขต/อำเภอไม่ได้เลย ลองคีย์บอร์ด ลากนิ้ว และคลิกตรงก็ไม่ติด</td><td>Dropdown เขต/อำเภอ/ตำบล บั๊กเดียวกับ PRE-058 บันทึกไม่ได้</td><td class="fail">Fail</td></tr>
 <tr><td>PRE-005</td><td>ข่าวประชาสัมพันธ์</td><td>เพิ่มข่าว AUTOTEST Preprod News พร้อมรูป Thumbnail รูป Cover วันที่ 8 ธันวาคม 2569 และเนื้อหา</td><td>บันทึกสำเร็จ และพบรายการในหน้าข่าว</td><td>ข้อมูลแสดงหลังบันทึก และมีภาพข่าว</td><td class="pass">Pass</td></tr>
 <tr><td>PRE-006</td><td>ข่าวประชาสัมพันธ์</td><td>แก้ชื่อข่าวเป็น AUTOTEST Preprod News Edited และแก้เนื้อหา</td><td>แก้ไขสำเร็จ และพบชื่อใหม่ในรายการ</td><td>ข้อมูลใหม่แสดงหลังแก้ไข</td><td class="pass">Pass</td></tr>
 <tr><td>PRE-007</td><td>ข่าวประชาสัมพันธ์</td><td>ลบข่าว AUTOTEST ที่สร้างในรอบนี้</td><td>ลบสำเร็จ ไม่พบ AUTOTEST เหลือข่าวเดิม 3 รายการ</td><td>ลบเฉพาะข้อมูลที่สร้างเอง</td><td class="pass">Pass</td></tr>
@@ -136,7 +137,7 @@ nav{position:sticky;top:0;z-index:5;background:#214b78;color:#fff;padding:10px 1
 <tr><td>PRE-020</td><td>ใบอนุญาตเก็บขยะและขนสิ่งปฏิกูล</td><td>ชำระเงินสด 2 บาท บันทึกไม่มีข้อมูล E-LAAS และยืนยันวันที่</td><td>ออกใบอนุญาตสำเร็จ วันที่ 8 ธันวาคม 2569</td><td>จบ Flow ออกเอกสารครบ</td><td class="pass">Pass</td></tr>
 <tr><td>PRE-021</td><td>มูลฝอยติดเชื้อ</td><td>สร้างคำร้อง AUTOTEST กรอกผู้ยื่น สถานที่ คนงาน เอกสาร และส่งเรื่อง</td><td>สร้างสำเร็จ เลขคำร้อง BAN6081269000006</td><td>ระบบสร้างเลขคำร้องใหม่</td><td class="pass">Pass</td></tr>
 <tr><td>PRE-022</td><td>มูลฝอยติดเชื้อ</td><td>ตรวจเรื่อง ค่าธรรมเนียม 1+1 บาท ลงนาม ชำระ 2 บาท E-LAAS และยืนยันวันที่</td><td>ออกใบอนุญาตสำเร็จ วันที่ 8 ธันวาคม 2569</td><td>จบ Flow ออกเอกสารครบ</td><td class="pass">Pass</td></tr>
-<tr><td>PRE-023</td><td>กิจการอันตรายต่อสุขภาพ</td><td>กรอกข้อมูลผู้ยื่น สถานประกอบการ และเอกสาร AUTOTEST</td><td>ฟอร์มยังค้างขั้นข้อมูลสถานที่</td><td>ช่องสถานที่หรือแผนที่ยังไม่รับค่า</td><td class="partial">Partial</td></tr>
+<tr><td>PRE-023</td><td>กิจการอันตรายต่อสุขภาพ</td><td>กรอกข้อมูลผู้ยื่น สถานประกอบการ และเอกสาร AUTOTEST</td><td>ฟอร์มยังค้างขั้นข้อมูลสถานที่ (ตรวจซ้ำ 10 ธ.ค. 2569)</td><td>Dropdown จังหวัด/อำเภอ/ตำบล เลื่อนหารายการที่ไม่ได้อยู่ใน 5-6 แถวแรกไม่ได้ (ดู PRE-058)</td><td class="fail">Fail</td></tr>
 <tr><td>PRE-024</td><td>ใบอนุญาตจัดตั้งตลาด</td><td>สร้างคำร้อง AUTOTEST PHP Preprod Market กรอกข้อมูล ประเภทตลาด แนบเอกสาร และส่งเรื่อง</td><td>สร้างสำเร็จ เลขคำร้อง BAN8081269000004</td><td>ระบบแสดงหน้าสำเร็จ</td><td class="pass">Pass</td></tr>
 <tr><td>PRE-025</td><td>ใบอนุญาตจัดตั้งตลาด</td><td>ตรวจเรื่อง ค่าธรรมเนียม 1+1 บาท ลงนาม ชำระ 2 บาท E-LAAS และยืนยันวันที่</td><td>ออกใบอนุญาตสำเร็จ วันที่ 8 ธันวาคม 2569</td><td>จบ Flow ออกเอกสารครบ</td><td class="pass">Pass</td></tr>
 <tr><td>PRE-026</td><td>จำหน่ายสินค้าในที่หรือทางสาธารณะ</td><td>สร้างคำร้อง AUTOTEST PHP Preprod Product กรอกข้อมูล ประเภทสินค้า แนบเอกสาร และส่งเรื่อง</td><td>สร้างสำเร็จ เลขคำร้อง BAN9081269000004</td><td>ระบบแสดงเลขคำร้องใหม่</td><td class="pass">Pass</td></tr>
@@ -147,7 +148,7 @@ nav{position:sticky;top:0;z-index:5;background:#214b78;color:#fff;padding:10px 1
 <tr><td>PRE-031</td><td>จำหน่ายอาหาร</td><td>บันทึกเลขที่ใบเสร็จ E-LAAS (เลือกไม่มีข้อมูล E-LAAS) BAN10081269000015</td><td>บันทึกสำเร็จ เข้าสู่ขั้นยืนยันวันที่ในใบอนุญาต</td><td>ตามขั้นตอนมาตรฐาน</td><td class="pass">Pass</td></tr>
 <tr><td>PRE-032</td><td>จำหน่ายอาหาร</td><td>ยืนยันวันที่ในใบอนุญาต (ออก 8 ธ.ค. 2569 หมดอายุ 7 ธ.ค. 2570) BAN10081269000015</td><td>ออกใบอนุญาตสำเร็จ สถานะ: ออกใบอนุญาต</td><td>Flow จำหน่ายอาหาร BAN10081269000015 จบสมบูรณ์ (PRE-028 ถึง PRE-032)</td><td class="pass">Pass</td></tr>
 <tr><td>PRE-033</td><td>สะสมอาหาร</td><td>สร้างคำร้อง AUTOTEST และส่งเรื่อง BAN11081269000005</td><td>สร้างสำเร็จ แต่คำร้องค้างเพราะลำดับผู้ลงนามเดิมมี 2 คน</td><td>คำร้องถูกสร้างก่อนแก้ค่าตั้งค่าผู้ลงนาม</td><td class="pass">Pass</td></tr>
-<tr><td>PRE-034</td><td>สะสมอาหาร</td><td>ตรวจลำดับผู้ลงนาม BAN11081269000005 และปิดเรื่อง</td><td>จิราพรลงนามแล้ว แต่ระบบยังค้างรอการอนุมัติ เพราะมีผู้ลงนามลำดับ 2</td><td>ปิดเรื่องเพื่อไม่ค้างข้อมูลทดสอบ</td><td class="partial">Partial</td></tr>
+<tr><td>PRE-034</td><td>สะสมอาหาร</td><td>ตรวจลำดับผู้ลงนาม BAN11081269000005 (ตรวจซ้ำ 10 ธ.ค. 2569)</td><td>คำร้องแสดงสถานะ "ปิดเรื่อง" เรียบร้อย ไม่ค้าง และคำร้องใหม่ BAN11081269000006 ออกใบอนุญาตสำเร็จแล้ว</td><td>ไม่ใช่บั๊ก เป็นการปิดเรื่องตั้งใจ Flow จริงผ่านแล้ว</td><td class="pass">Pass</td></tr>
 <tr><td>PRE-035</td><td>ตั้งค่าระบบ</td><td>แก้ตั้งค่าผู้ลงนามสะสมอาหาร ให้เหลือจิราพรคนเดียว</td><td>ลบผู้ลงนามลำดับ 2 และบันทึกค่าตั้งค่าสำเร็จ</td><td>ใช้จิราพรเป็นผู้ลงนามคนเดียวตามแผนทดสอบ</td><td class="pass">Pass</td></tr>
 <tr><td>PRE-036</td><td>สะสมอาหาร</td><td>สร้างคำร้องใหม่หลังแก้ค่าตั้งค่า และตรวจเรื่อง BAN11081269000006</td><td>สร้างสำเร็จ ส่งเข้าขั้นกำหนดค่าธรรมเนียมแล้ว</td><td>คำร้องใหม่ใช้ค่าตั้งค่าผู้ลงนามล่าสุด</td><td class="pass">Pass</td></tr>
 <tr><td>PRE-037</td><td>สะสมอาหาร</td><td>กำหนดค่าธรรมเนียม BAN11081269000006 1+1 บาท</td><td>บันทึกสำเร็จ เข้าขั้นตรวจสอบข้อมูล</td><td>ตั้งค่าผู้ลงนามใหม่มีผล</td><td class="pass">Pass</td></tr>
@@ -158,9 +159,10 @@ nav{position:sticky;top:0;z-index:5;background:#214b78;color:#fff;padding:10px 1
 <tr><td>PRE-042</td><td>กิจการอันตรายต่อสุขภาพ</td><td>ตรวจเรื่อง กำหนดค่าธรรมเนียม ลงนาม ชำระเงินสด E-LAAS และยืนยันวันที่</td><td>ออกใบอนุญาตสำเร็จ สถานะ ออกใบอนุญาต วันที่ออก 8 ธ.ค. 2569</td><td>จบ Flow กิจการอันตรายครบ</td><td class="pass">Pass</td></tr>
 <tr><td>PRE-043</td><td>จัดการข้อมูลผู้ใช้งาน</td><td>เพิ่มผู้ใช้งาน AUTOTEST เลือกกองช่าง เปิดสิทธิ์ และมอบบทบาท</td><td>บันทึกข้อมูลสำเร็จ และกลับหน้ารายการได้</td><td>พบ validation ชื่อสกุลต้องเป็นภาษาไทย จึงแก้ข้อมูลแล้วบันทึกสำเร็จ</td><td class="pass">Pass</td></tr>
 <tr><td>PRE-044</td><td>ขออนุญาตก่อสร้าง</td><td>กรอกผู้ยื่น ข้อมูลอาคาร ที่ดิน พิกัด และแนบเอกสาร 3 ไฟล์</td><td>กรอกข้อมูลสำเร็จ อยู่หน้าตรวจสอบก่อนส่งเรื่อง ยังไม่ได้กดส่ง</td><td>หยุดตามคำขอผู้ใช้ จึงยังไม่ทดสอบอนุมัติ ชำระเงิน และออกใบอนุญาต</td><td class="partial">Partial</td></tr>
-<tr><td>PRE-045</td><td>ดาวน์โหลดและพิมพ์</td><td>เปิดใบอนุญาตจำหน่ายอาหาร และกดดูใบเสร็จ</td><td>ดูใบอนุญาตและพิมพ์ต้นฉบับได้ แต่ดูใบเสร็จขึ้นข้อผิดพลาด</td><td>ระบบแจ้งพบปัญหาการดูใบเสร็จ</td><td class="partial">Partial</td></tr>
-<tr><td>PRE-046</td><td>หนังสือรับรองการแจ้งสถานที่อาหาร</td><td>กรอกข้อมูลผู้ยื่นและเจ้าของสถานประกอบการ AUTOTEST</td><td>บันทึกคำร้องเป็นฉบับร่างสำเร็จ แล้วกลับหน้ารายการ</td><td>ยังไม่ได้เดินต่อขั้นสถานประกอบการ เอกสาร อนุมัติ และออกหนังสือรับรอง</td><td class="partial">Partial</td></tr>
-<tr><td>PRE-047</td><td>ระบบสารบรรณอิเล็กทรอนิกส์</td><td>สร้างหนังสือส่ง Web Form เลือกหน่วยงาน เล่มทะเบียน และผู้ลงนามจิราพร</td><td>กรอกครบ ระบบออกเลข กค 3005 แต่ยังตรวจรายการในหน้ารวมไม่ได้</td><td>ต้องตรวจการบันทึกและการค้นหาต่อ</td><td class="partial">Partial</td></tr>
+<tr><td>PRE-045</td><td>ดาวน์โหลดและพิมพ์</td><td>เปิดใบอนุญาตจำหน่ายอาหาร กดพิมพ์ต้นฉบับและสำเนา (ตรวจซ้ำ 10 ธ.ค. 2569)</td><td>กดพิมพ์แล้ว ไม่พบไฟล์ใหม่ในโฟลเดอร์ Downloads เลย</td><td>ปุ่มพิมพ์ไม่สร้างไฟล์ดาวน์โหลดจริง (ตรวจแล้วไม่มีไฟล์ใหม่)</td><td class="fail">Fail</td></tr>
+<tr><td>PRE-046</td><td>หนังสือรับรองการแจ้งสถานที่อาหาร</td><td>กรอกข้อมูลผู้ยื่นและเจ้าของสถานประกอบการ AUTOTEST แล้วกรอกที่อยู่สถานประกอบการต่อ (ตรวจซ้ำ 10 ธ.ค. 2569)</td><td>บันทึกฉบับร่างสำเร็จ แต่เลือกจังหวัด/อำเภอ/ตำบล ที่อยู่สถานประกอบการไม่ได้</td><td>Dropdown จังหวัด/อำเภอ/ตำบล เลื่อนหารายการที่ไม่ได้อยู่ใน 5-6 แถวแรกไม่ได้ (ดู PRE-058)</td><td class="fail">Fail</td></tr>
+<tr><td>PRE-058</td><td>Dropdown จังหวัด/อำเภอ/ตำบล (บั๊กรวม)</td><td>เปิด Dropdown จังหวัดในฟอร์มมูลฝอยติดเชื้อ, หนังสือรับรองอาหาร, กิจการอันตราย แล้วเลื่อนหาจังหวัดชลบุรี</td><td>เห็นรายการแค่ 5-6 จังหวัดแรก เลื่อนจอแล้วรายการปิดหรือหายไป เลือกชลบุรีไม่ได้</td><td>Component dropdown ที่อยู่ไม่รองรับการเลื่อนรายการยาวกว่าหน้าจอ กระทบ 3 โมดูลที่ต้องกรอกที่อยู่</td><td class="fail">Fail</td></tr>
+<tr><td>PRE-047</td><td>ระบบสารบรรณอิเล็กทรอนิกส์</td><td>สร้างหนังสือส่ง เลขที่ กค 3005 แล้วค้นหาที่หน้า /e-office/search (ตรวจซ้ำ 10 ธ.ค. 2569)</td><td>กรอกครบ ออกเลขสำเร็จ แต่หน้าค้นหาไม่แสดงผลลัพธ์เลยไม่ว่าค้นด้วยวิธีใด</td><td>หน้าค้นหาหนังสือไม่มีตารางผลลัพธ์ขึ้นมาเลย ยืนยันการบันทึกไม่ได้</td><td class="fail">Fail</td></tr>
 <tr><td>PRE-050</td><td>ขออนุญาตก่อสร้าง</td><td>สร้างคำร้อง AUTOTEST กรอกผู้ยื่น ข้อมูลอาคาร ที่ดิน พิกัด และแนบเอกสาร</td><td>กรอกข้อมูลได้ แต่ Flow ยังไม่จบถึงขั้นส่งเรื่อง</td><td>ยังไม่มีภาพหลักฐานแนบในรอบนี้</td><td class="partial">Partial</td></tr>
 <tr><td>PRE-051</td><td>หนังสือรับรองการแจ้งสถานที่อาหาร</td><td>สร้างคำร้อง AUTOTEST กรอกผู้ยื่น สถานประกอบการ พิกัด และเอกสาร</td><td>กรอกข้อมูลได้ แต่ Flow ยังไม่จบถึงขั้นส่งเรื่อง</td><td>ยังไม่มีภาพหลักฐานแนบในรอบนี้</td><td class="partial">Partial</td></tr>
 <tr><td>PRE-052</td><td>ใบอนุญาตจัดตั้งตลาด</td><td>สร้างคำร้องข้อมูลใหม่ AUTOTEST ตลาดพรีพรอดใหม่</td><td>สร้างสำเร็จ</td><td>ยังไม่มีภาพหลักฐานแนบในรอบนี้</td><td class="pass">Pass</td></tr>
@@ -168,6 +170,7 @@ nav{position:sticky;top:0;z-index:5;background:#214b78;color:#fff;padding:10px 1
 <tr><td>PRE-054</td><td>โฆษณาเครื่องขยายเสียง</td><td>กรอกข้อมูลใหม่ AUTOTEST อุปกรณ์ เวลา สถานที่ วันที่ และเอกสาร</td><td>กรอกข้อมูลได้ แต่ Flow ยังไม่จบถึงขั้นส่งเรื่อง</td><td>ยังไม่มีภาพหลักฐานแนบในรอบนี้</td><td class="partial">Partial</td></tr>
 <tr><td>PRE-055</td><td>โฆษณาเครื่องขยายเสียง</td><td>กรอกข้อมูลใหม่ อุปกรณ์ เวลา วันที่ สถานที่ พิกัด และแนบเอกสารท้องถิ่นครบ 8 ไฟล์</td><td>สร้างสำเร็จ แนบเอกสารครบ</td><td>ยังไม่มีภาพหลักฐานแนบในรอบนี้</td><td class="pass">Pass</td></tr>
 <tr><td>PRE-056</td><td>ค่าธรรมเนียมขยะ/บำบัดน้ำเสีย/น้ำประปา</td><td>ลบผู้ชำระค่าธรรมเนียม AUTOTEST บ้านเลขที่ 99/10 ที่สร้างในรอบนี้ ผ่านเมนู 3 จุด &gt; ลบรายการ &gt; ยืนยัน</td><td>กรองค้นหาด้วยบ้านเลขที่ 99/10 เพียงอย่างเดียว เหลือ 1 แถว กดลบแล้วค้นหาซ้ำ ระบบแจ้ง "ไม่พบรายการที่ตรงกันเลย"</td><td>ยืนยันลบสำเร็จด้วยการค้นหาซ้ำแบบไม่กำกวม</td><td class="pass">Pass</td></tr>
+<tr><td>PRE-057</td><td>หนังสือรับรองการแจ้งสถานที่อาหาร</td><td>สร้างคำร้องใหม่ AUTOTEST (ชื่อ: ทดสอบ AUTOTEST ออกหนังสือสอง) กรอกข้อมูลผู้ยื่นครบ แล้วเลือก จังหวัด=ชลบุรี, เขต/อำเภอ=สัตหีบ สำเร็จ (ทดสอบซ้ำ 2 รอบ คนละ session ได้ผลตรงกัน)</td><td>คลิกบนคำว่า "บางเสร่" ใน dropdown ตำบล (ขวา) แต่ระบบเปิด dropdown เขต/อำเภอ (ซ้าย) ขึ้นมาแทน พื้นที่คลิกของ dropdown ตำบลไปซ้อนทับกับ dropdown เขต/อำเภอ ทำให้เลือกตำบลไม่ได้เลย เกิดซ้ำทุกครั้งที่ลอง (10+ ครั้ง คนละรอบ คนละข้อมูล)</td><td>ยืนยันเป็น Bug จริงของหน้า food-certificate/add (hit-area ของ dropdown ตำบลทับกับ dropdown เขต/อำเภอ) ไม่ใช่ปัญหาการทดสอบ ส่งให้ Dev ตรวจ z-index/event binding ของ 2 dropdown นี้</td><td class="fail">Fail</td></tr>
 </tbody></table>
 </section>
 <section id="images">
@@ -202,6 +205,9 @@ nav{position:sticky;top:0;z-index:5;background:#214b78;color:#fff;padding:10px 1
 <figure><a href="assets/evidence-047.png"><img src="assets/evidence-047.png" alt="PRE-033 สร้างคำร้องสะสมอาหาร"></a><figcaption><span class="badge pass">PASS</span>PRE-033 สร้างคำร้องสะสมอาหาร</figcaption></figure>
 <figure><a href="assets/evidence-048.png"><img src="assets/evidence-048.png" alt="PRE-034 ลำดับผู้ลงนาม"></a><figcaption><span class="badge partial">PARTIAL</span>PRE-034 ลำดับผู้ลงนาม</figcaption></figure>
 <figure><a href="assets/evidence-049.png"><img src="assets/evidence-049.png" alt="PRE-056 ลบผู้ชำระค่าธรรมเนียม 99/10"></a><figcaption><span class="badge pass">PASS</span>PRE-056 ลบ 99/10 สำเร็จ</figcaption></figure>
+<figure><a href="assets/evidence-050.png"><img src="assets/evidence-050.png" alt="PRE-057 เลือกจังหวัดชลบุรี"></a><figcaption><span class="badge partial">PARTIAL</span>PRE-057 เลือกจังหวัดชลบุรีสำเร็จ</figcaption></figure>
+<figure><a href="assets/evidence-051.png"><img src="assets/evidence-051.png" alt="PRE-057 เลือกเขตสัตหีบ"></a><figcaption><span class="badge partial">PARTIAL</span>PRE-057 เลือกเขต/อำเภอสัตหีบสำเร็จ</figcaption></figure>
+<figure><a href="assets/evidence-052.png"><img src="assets/evidence-052.png" alt="PRE-057 ติด dropdown ตำบล"></a><figcaption><span class="badge partial">PARTIAL</span>PRE-057 ตำบลยังว่าง กดเลือกไม่ติด</figcaption></figure>
 
 </div>
 
@@ -222,6 +228,55 @@ nav{position:sticky;top:0;z-index:5;background:#214b78;color:#fff;padding:10px 1
 <figure><a href="assets/evidence-033.png"><img src="assets/evidence-033.png" alt="หลักฐานกิจการอันตราย"></a><figcaption>สร้างกิจการอันตราย</figcaption></figure>
 <figure><a href="assets/evidence-034.png"><img src="assets/evidence-034.png" alt="หลักฐานออกใบอนุญาตกิจการอันตราย"></a><figcaption>ออกใบอนุญาตกิจการอันตราย</figcaption></figure>
 </div></section>
+<section id="partial-detail"><h2>เหตุผลของทุกเคส "ผ่านบางส่วน" (9 เคส) พร้อมรูปหลักฐาน</h2>
+<p class="note">PRE-023, PRE-045, PRE-046, PRE-004, PRE-047 ย้ายไปเป็น Fail แล้ว และ PRE-034 ย้ายไปเป็น Pass แล้ว (ดูหัวข้อ "สรุปผลแบบ AssetWise" และ "เหตุผลไม่ผ่าน")</p>
+<p class="note">รูปหลักฐานของ PRE-002, PRE-003 (วันที่ 8 ธ.ค.) ถูกลบไปจากพื้นที่ชั่วคราวแล้ว ยังไม่มีรูปในรอบนี้ ต้องทดสอบซ้ำเพื่อถ่ายรูปใหม่ ส่วน PRE-004 และ PRE-047 ตรวจซ้ำแล้วย้ายไปเป็น Fail พร้อมรูปหลักฐานใหม่แล้ว (ดูหัวข้อ "เหตุผลไม่ผ่าน") PRE-050, PRE-051, PRE-053, PRE-054 ยังไม่มีรูปในรอบที่ผ่านมา ต้องทดสอบซ้ำเพื่อถ่ายรูปใหม่</p>
+<div class="gallery">
+<figure><a href="assets/evidence-partial-PRE-014.png"><img src="assets/evidence-partial-PRE-014.png" alt="PRE-014"></a><figcaption><b>PRE-014 จัดการข้อมูลผู้ใช้งาน</b><br>ระบบไม่แสดงข้อความตรวจสอบช่องที่ยังไม่ผ่าน จึงยังไม่สร้างข้อมูลซ้ำ</figcaption></figure>
+<figure><a href="assets/evidence-partial-PRE-018.png"><img src="assets/evidence-partial-PRE-018.png" alt="PRE-018"></a><figcaption><b>PRE-018 ระบบสารบรรณอิเล็กทรอนิกส์</b><br>ช่องหน่วยงานเป็นรายการเลือกแบบอ่านอย่างเดียว ต้องเลือกตัวเลือกในรายการก่อนบันทึก</figcaption></figure>
+<figure><a href="assets/evidence-partial-PRE-044.png"><img src="assets/evidence-partial-PRE-044.png" alt="PRE-044"></a><figcaption><b>PRE-044 ขออนุญาตก่อสร้าง</b><br>หยุดตามคำขอของผู้ใช้ก่อนส่งคำร้อง จึงยังไม่ทดสอบอนุมัติ ชำระเงิน และออกใบอนุญาต</figcaption></figure>
+<figure><a href="assets/evidence-fail-PRE-004.png"><img src="assets/evidence-fail-PRE-004.png" alt="PRE-004"></a><figcaption><b>PRE-004 ค่าธรรมเนียมขยะ/น้ำเสีย/น้ำประปา — ย้ายเป็น Fail</b><br>ตรวจซ้ำ 10 ธ.ค. 2569: เลือกเขต/อำเภอไม่ได้เลย ลอง 3 วิธี (คีย์บอร์ด ลากนิ้ว คลิกตรง) ช่องยังว่างเปล่าทุกครั้ง</figcaption></figure>
+<figure><a href="assets/evidence-fail-PRE-047.png"><img src="assets/evidence-fail-PRE-047.png" alt="PRE-047"></a><figcaption><b>PRE-047 ระบบสารบรรณอิเล็กทรอนิกส์ — ย้ายเป็น Fail</b><br>ตรวจซ้ำ 10 ธ.ค. 2569: ค้นหาเลขที่ กค 3005 ที่หน้า /e-office/search แล้ว ไม่มีตารางผลลัพธ์ขึ้นมาเลย</figcaption></figure>
+<figure class="no-evidence"><figcaption><b>PRE-002 ขออนุญาตก่อสร้าง</b><br>ยังไม่มีข้อมูลทดสอบให้เดินขั้นต่อไป จึงยังไม่สร้างคำขอใหม่ในรอบนี้<br><i>ไม่มีรูป (ไฟล์ถูกลบ) ต้องทดสอบซ้ำ</i></figcaption></figure>
+<figure class="no-evidence"><figcaption><b>PRE-003 หนังสือรับรองการแจ้งสถานที่อาหาร</b><br>ข้อมูลจากระบบ UAT เดิมไม่อยู่ใน preprod จึงต้องสร้างข้อมูลทดสอบใหม่ก่อนทดสอบขั้นอนุมัติ<br><i>ไม่มีรูป (ไฟล์ถูกลบ) ต้องทดสอบซ้ำ</i></figcaption></figure>
+<figure class="no-evidence"><figcaption><b>PRE-050 ขออนุญาตก่อสร้าง</b><br>ขั้นอนุมัติและกำหนดค่าธรรมเนียมยังไม่เดินต่อ<br><i>ยังไม่มีรูปในรอบที่ผ่านมา ต้องทดสอบซ้ำ</i></figcaption></figure>
+<figure class="no-evidence"><figcaption><b>PRE-051 หนังสือรับรองการแจ้งสถานที่อาหาร</b><br>ปุ่มยืนยันการตรวจสอบยังไม่เปลี่ยนสถานะหลังกรอกค่าธรรมเนียม<br><i>ยังไม่มีรูปในรอบที่ผ่านมา ต้องทดสอบซ้ำ</i></figcaption></figure>
+<figure class="no-evidence"><figcaption><b>PRE-053 จำหน่ายสินค้า</b><br>ยังต้องตรวจข้อมูลเฉพาะสินค้าและส่งเรื่องต่อ<br><i>ยังไม่มีรูปในรอบที่ผ่านมา ต้องทดสอบซ้ำ</i></figcaption></figure>
+<figure class="no-evidence"><figcaption><b>PRE-054 โฆษณาเครื่องขยายเสียง</b><br>ระบบส่งคำร้องล้มเหลว ต้องตรวจ API หรือ validation ฝั่งระบบ<br><i>ยังไม่มีรูปในรอบที่ผ่านมา ต้องทดสอบซ้ำ</i></figcaption></figure>
+</div>
+<style>.gallery figure.no-evidence{display:flex;align-items:center;min-height:190px;background:#f4f7fb}.gallery figure.no-evidence figcaption{font-size:14px}</style>
+</section>
+<section id="fail-detail"><h2>เหตุผลของทุกเคส "ไม่ผ่าน" (7 เคส) พร้อมรูปหลักฐาน</h2>
+<p class="note">ตรวจซ้ำ 10 ธ.ค. 2569 ด้วยบัญชี Digital ID เดิม</p>
+<div class="gallery">
+<figure><a href="assets/evidence-fail-PRE-045.png"><img src="assets/evidence-fail-PRE-045.png" alt="PRE-045"></a><figcaption><b>PRE-045 ดาวน์โหลดและพิมพ์</b><br>กดพิมพ์ต้นฉบับและสำเนาแล้ว ตรวจโฟลเดอร์ Downloads ไม่พบไฟล์ใหม่</figcaption></figure>
+<figure><a href="assets/evidence-fail-PRE-023.png"><img src="assets/evidence-fail-PRE-023.png" alt="PRE-023"></a><figcaption><b>PRE-023 กิจการอันตรายต่อสุขภาพ</b><br>Dropdown จังหวัดเปิดจริง (ระบบรายงานว่าช่องข้างล่างถูกบัง) แต่รายการไม่แสดงบนจอ เลือกค่าไม่ได้</figcaption></figure>
+<figure><a href="assets/evidence-fail-PRE-046.png"><img src="assets/evidence-fail-PRE-046.png" alt="PRE-046 เปิด dropdown"></a><figcaption><b>PRE-046 หนังสือรับรองการแจ้งสถานที่อาหาร</b><br>เปิด Dropdown จังหวัดเห็นแค่ 5-6 แถวแรก (กรุงเทพฯ-กำแพงเพชร) ยังไม่เจอชลบุรี</figcaption></figure>
+<figure><a href="assets/evidence-fail-PRE-058.png"><img src="assets/evidence-fail-PRE-058.png" alt="PRE-058 เลื่อนแล้วปิด"></a><figcaption><b>PRE-058 Dropdown จังหวัด/อำเภอ/ตำบล</b><br>เลื่อนจอเพื่อหาชลบุรี แล้วรายการปิดไปเอง กลับไปเป็นช่องเปล่า "จังหวัด *"</figcaption></figure>
+<figure><a href="assets/evidence-fail-PRE-004.png"><img src="assets/evidence-fail-PRE-004.png" alt="PRE-004"></a><figcaption><b>PRE-004 ค่าธรรมเนียมขยะ/น้ำเสีย/น้ำประปา</b><br>กดเลือกเขต/อำเภอด้วย 3 วิธี (คีย์บอร์ด ลากนิ้ว คลิกตรง) ช่องยังว่างเปล่าทุกครั้ง</figcaption></figure>
+<figure><a href="assets/evidence-fail-PRE-047.png"><img src="assets/evidence-fail-PRE-047.png" alt="PRE-047"></a><figcaption><b>PRE-047 ระบบสารบรรณอิเล็กทรอนิกส์</b><br>ค้นหาเลขที่ กค 3005 ที่หน้า /e-office/search แล้ว ไม่มีตารางผลลัพธ์ขึ้นมาเลย</figcaption></figure>
+</div>
+</section>
+<section id="pass-regression"><h2>เคสที่ตรวจซ้ำแล้วกลายเป็น "ผ่าน"</h2>
+<div class="gallery">
+<figure><a href="assets/evidence-pass-PRE-034.png"><img src="assets/evidence-pass-PRE-034.png" alt="PRE-034"></a><figcaption><b>PRE-034 สะสมอาหาร</b><br>คำร้องเก่า BAN11081269000005 แสดงสถานะ "ปิดเรื่อง" เรียบร้อย ไม่ค้าง และคำร้องใหม่ BAN11081269000006 ออกใบอนุญาตสำเร็จแล้ว ไม่ใช่บั๊ก</figcaption></figure>
+</div>
+</section>
+<section id="env-compare"><h2>ทำไมตอนก่อนไม่มีปัญหา แต่รอบนี้พบหลายปัญหา</h2>
+<p class="note">เทียบกับรายงานทดสอบรอบก่อน (<a href="https://dga-uat-report.vercel.app/" target="_blank">dga-uat-report.vercel.app</a>) ที่ตรวจ 6 พ.ย. 2569 ได้ Pass ทั้งหมด 140 รายการ Fail 0</p>
+<table><thead><tr><th></th><th>รอบก่อน (Pass หมด)</th><th>รอบนี้ (พบปัญหา)</th></tr></thead><tbody>
+<tr><td>URL ที่ใช้เข้า</td><td>localgovuat.egov.go.th</td><td>preprod-localgov.egov.go.th</td></tr>
+<tr><td>ระบบจริง</td><td>ระบบเดียวกัน (เปลี่ยนแค่ชื่อ URL)</td><td>ระบบเดียวกัน (เปลี่ยนแค่ชื่อ URL)</td></tr>
+<tr><td>วันที่ตรวจ</td><td>6 พ.ย. 2569</td><td>8-10 ธ.ค. 2569</td></tr>
+</tbody></table>
+<p>สรุป: เป็นระบบตัวเดียวกัน เปลี่ยนแค่ชื่อ URL ไม่ใช่คนละเซิร์ฟเวอร์ ดังนั้นปัญหาที่พบรอบนี้จึงเป็น<b>บั๊กใหม่ที่เพิ่งเกิดขึ้นหลัง 6 พ.ย.</b> ไม่ใช่เรื่องของสภาพแวดล้อมต่างกัน ต้องแจ้ง Dev ว่าของที่เคยผ่านเมื่อ 6 พ.ย. กลับมาพังในวันนี้</p>
+<table><thead><tr><th>เคส</th><th>ปัญหาที่พบ</th><th>เกิดจากอะไร (สาเหตุที่ตรวจพบ)</th></tr></thead><tbody>
+<tr><td>PRE-057<br>หนังสือรับรองการแจ้งอาหาร</td><td>เลือก "บางเสร่" ในดรอปดาวน์ตำบลไม่ได้ กดแล้วดรอปดาวน์เขต/อำเภอเปิดขึ้นมาแทน</td><td>พื้นที่คลิก (hit-area) ของดรอปดาวน์ตำบลซ้อนทับกับดรอปดาวน์เขต/อำเภอ ยืนยันซ้ำ 2 รอบ คนละ session ผลเหมือนกันทุกครั้ง</td></tr>
+<tr><td>PRE-054<br>โฆษณาด้วยเครื่องขยายเสียง</td><td>ช่อง "คำนำหน้า" (นาย/นาง/นางสาว) เป็นดรอปดาวน์ที่กดเลือกค่าไม่ติดเลย ลองคลิกตรงตัวเลือก, กดลูกศร+Enter, พิมพ์ค้นหา, ดับเบิลคลิก ก็ยังไม่เลือก ช่องนี้บังคับกรอก ไปขั้นต่อไปไม่ได้</td><td>ดรอปดาวน์แบบเดียวกับ PRE-057 (ไม่ใช่ปุ่มเลือกมาตรฐานของเว็บเบราว์เซอร์) คาดว่าโค้ดส่วนนี้มีปัญหาคล้ายกัน ต้องให้ Dev ตรวจ component ดรอปดาวน์ตัวนี้</td></tr>
+<tr><td>PRE-004<br>ชำระค่าธรรมเนียมขยะ/น้ำเสีย/ประปา</td><td>กดเมนู "ชำระค่าธรรมเนียม" ที่แถบด้านซ้ายของ Dashboard แล้วหน้าไม่เปลี่ยน ยังอยู่หน้า Dashboard เดิม ลองคลิกหลายจุดแล้วไม่สำเร็จ</td><td>ยังไม่ทราบสาเหตุแน่ชัด อาจเป็นลิงก์เมนูเสีย หรือบัญชีผู้ใช้นี้ไม่มีสิทธิ์เข้าโมดูลนี้ ต้องให้ Dev ตรวจ route ของเมนูนี้</td></tr>
+<tr><td>PRE-045<br>ดาวน์โหลดและพิมพ์ใบเสร็จ</td><td>เลขคำร้องที่บันทึกไว้ในรายงานรอบก่อนผิด (พิมพ์เลขไม่ตรงกับของจริง) ต้องค้นหาใหม่จึงเจอเคสจริง และเคสจริงถูกปิดเรื่องไปแล้ว ทดสอบซ้ำขั้นดูใบเสร็จไม่ได้ในรอบนี้</td><td>ความผิดพลาดจากการบันทึกข้อมูลของผู้ทดสอบเอง (พิมพ์เลขคำร้องผิด) ไม่ใช่บั๊กของระบบ ต้องหาเคสใหม่มาทดสอบซ้ำ</td></tr>
+</tbody></table>
+</section>
 <section id="issues"><h2>สรุปผลแบบ AssetWise</h2>
 <table><thead><tr><th>หัวข้อ</th><th>ผลทดสอบ</th><th>สาเหตุ</th><th>ทำอะไรต่อ</th></tr></thead><tbody>
 <tr><td>ระบบเข้าสู่ระบบ</td><td class="pass">ผ่าน</td><td>เข้าสู่ระบบ Digital ID ได้</td><td>ทดสอบ Flow ต่อในแต่ละ Module</td></tr>
@@ -231,6 +286,11 @@ nav{position:sticky;top:0;z-index:5;background:#214b78;color:#fff;padding:10px 1
 <tr><td>แผนที่กิจการอันตราย</td><td class="pass">แก้ไขสำเร็จ</td><td>ต้องเลือกประเภทกิจการและที่อยู่ให้ครบ</td><td>ทดสอบซ้ำจนออกใบอนุญาตได้</td></tr>
 <tr><td>จัดการผู้ใช้งาน</td><td class="pass">ผ่าน</td><td>ชื่อสกุลต้องเป็นภาษาไทย</td><td>เพิ่มผู้ใช้งานสำเร็จหลังแก้ข้อมูล</td></tr>
 <tr><td>สารบรรณ</td><td class="partial">ยังไม่จบ</td><td>ยังต้องเลือกผู้ลงนาม</td><td>ทดสอบต่อในรอบถัดไป</td></tr>
+<tr><td>หนังสือรับรองการแจ้งอาหาร - dropdown ตำบล (PRE-057)</td><td class="fail">ไม่ผ่าน</td><td>พื้นที่คลิกของ dropdown ตำบลซ้อนทับกับ dropdown เขต/อำเภอ เลือกตำบลไม่ได้เลย ยืนยันซ้ำ 2 session</td><td>ส่ง Dev แก้ hit-area/z-index ของ dropdown ตำบลในหน้า food-certificate/add</td></tr>
+<tr><td>Dropdown จังหวัด/อำเภอ/ตำบล เลื่อนรายการไม่ได้ (PRE-023, PRE-046, PRE-058)</td><td class="fail">ไม่ผ่าน</td><td>เปิด Dropdown เห็นแค่ 5-6 จังหวัดแรก เลื่อนจอแล้วรายการปิดหรือหายไป เลือกชลบุรี (ลำดับที่ 9) ไม่ได้ กระทบมูลฝอยติดเชื้อ หนังสือรับรองอาหาร และกิจการอันตราย</td><td>ส่ง Dev แก้ให้ Dropdown เลื่อนดูรายการที่ยาวกว่าหน้าจอได้ (ตรวจซ้ำ 10 ธ.ค. 2569)</td></tr>
+<tr><td>ดาวน์โหลดและพิมพ์ใบอนุญาต (PRE-045)</td><td class="fail">ไม่ผ่าน</td><td>กดพิมพ์ต้นฉบับและสำเนาแล้ว ไม่พบไฟล์ใหม่ในโฟลเดอร์ Downloads เลย</td><td>ส่ง Dev ตรวจปุ่มพิมพ์ว่าทำไมไม่สร้างไฟล์ดาวน์โหลดจริง (ตรวจซ้ำ 10 ธ.ค. 2569)</td></tr>
+<tr><td>ค่าธรรมเนียมขยะ/น้ำเสีย/ประปา (PRE-004)</td><td class="fail">ไม่ผ่าน</td><td>Dropdown เขต/อำเภอ ไม่รับการเลือกเลยสักวิธี บันทึกข้อมูลผู้ชำระไม่ได้</td><td>บั๊กเดียวกับ PRE-058 ส่ง Dev แก้พร้อมกัน</td></tr>
+<tr><td>ค้นหาหนังสือสารบรรณ (PRE-047)</td><td class="fail">ไม่ผ่าน</td><td>ค้นหาเลขที่ กค 3005 ที่หน้า /e-office/search ไม่มีตารางผลลัพธ์ขึ้นมาเลย</td><td>ส่ง Dev ตรวจหน้าค้นหาหนังสือว่าทำไมไม่แสดงผลลัพธ์</td></tr>
 <tr><td>Mobile view</td><td>-</td><td>ตัดออกจากขอบเขตตามคำสั่งผู้ใช้</td><td>ไม่ต้องทดสอบ Mobile ในรอบนี้</td></tr>
 </tbody></table>
 </section>
