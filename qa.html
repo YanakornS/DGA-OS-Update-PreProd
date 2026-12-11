@@ -1,0 +1,65 @@
+<!doctype html><html lang=th><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>QA Report - DGA Preprod Tester</title><style>
+*{box-sizing:border-box}
+.topbar{position:sticky;top:0;z-index:99;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#214b78;padding:10px 16px;margin:0 0 16px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.topbar a{color:#fff;text-decoration:none;padding:7px 14px;border-radius:18px;font-size:14px;background:rgba(255,255,255,.15);transition:background .15s}
+.topbar a:hover{background:rgba(255,255,255,.3)}.topbar a.on{background:#fff;color:#214b78;font-weight:bold}
+.topbar .t{color:#fff;font-weight:bold;margin-right:8px;font-size:15px}
+.totop{position:fixed;right:18px;bottom:18px;z-index:99;background:#214b78;color:#fff;width:44px;height:44px;border-radius:50%;text-align:center;line-height:44px;text-decoration:none;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.f button{font-family:inherit;border:1px solid #c3cedd;background:#fff;color:#214b78;padding:8px 16px;border-radius:18px;font-size:13px;cursor:pointer;transition:all .15s}
+.f button:hover{background:#eef2f7}
+.f button.on{background:#214b78;color:#fff;border-color:#214b78}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Sarabun',sans-serif;max-width:1320px;margin:0 auto;padding:0 16px 40px;color:#1d2530;line-height:1.55;background:#f7f9fc}
+html{scroll-behavior:smooth}
+h1{font-size:28px;color:#162e4d}h2{margin-top:30px;border-bottom:2px solid #214b78;padding-bottom:4px;scroll-margin-top:70px;color:#162e4d}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+td,th{border:1px solid #e3e8ef;padding:8px 9px;text-align:left;vertical-align:top}
+th{background:#eef2f7;color:#214b78;font-weight:700}
+tr:hover td{background:#f7fafd}
+.b{display:inline-block;padding:3px 11px;border-radius:12px;color:#fff!important;font-weight:bold;font-size:12px;white-space:nowrap}
+.b.PASS{background:#0a7d2c}.b.FAIL{background:#c0392b}.b.WARN{background:#c27a00}.b.FIXED{background:#0a7d2c}
+td.im img{width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;cursor:zoom-in;margin:2px;transition:transform .15s}
+td.im img:hover{transform:scale(1.07)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.card{border-radius:10px;padding:18px 8px;text-align:center;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.card b{font-size:34px;display:block;line-height:1.1}
+.c1{background:#214b78}.c2{background:#0a7d2c}.c3{background:#c27a00}.c4{background:#c0392b}
+.verdict{border-left:5px solid #0a7d2c;background:#f1faf2;padding:14px 16px;border-radius:8px;font-weight:bold}
+.nobug{border-left:5px solid #0a7d2c;background:#f1faf2;padding:20px;border-radius:8px;font-size:17px}
+#lbox{display:none;position:fixed;inset:0;background:rgba(10,20,35,.92);z-index:200;align-items:center;justify-content:center;flex-direction:column}
+#lbox.on{display:flex}#lbox img{max-width:94vw;max-height:84vh;border-radius:8px;background:#fff}
+#lbox .cap{color:#fff;margin:10px}
+#lbox button{position:absolute;top:14px;background:#fff;border:0;border-radius:20px;padding:8px 16px;cursor:pointer;font-family:inherit}
+#lbx{right:16px}#lbp{left:16px}#lbn{left:140px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gallery figure{margin:0;border:1px solid #e3e8ef;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.gallery img{width:100%;height:150px;object-fit:cover;cursor:zoom-in;display:block}
+.gallery figcaption{padding:8px 10px;font-size:13px;font-weight:bold;color:#214b78}
+.detail-card{border:1px solid #e3e8ef;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.detail-card h3{margin:0 0 8px;color:#162e4d}
+.detail-card .row{margin:5px 0}
+.detail-card .lbl{color:#5b6577;font-weight:bold;display:inline-block;min-width:95px}
+</style><body><div class=topbar><span class=t>DGA Preprod Tester</span><a href="index.html" class="">📋 ผลตามเมนูเว็บ</a><a href="bug.html" class="">🐞 เปิด Bug ให้ Dev</a><a href="qa.html" class="on">🏠 QA Report</a><a href="images.html" class="">🖼 Images Report</a><a href="detail.html" class="">📄 รายงานละเอียด</a></div>
+<h1>DGA UAT Test Report — เทศบาลบางเสร่ (Preprod)</h1>
+<p>เว็บทดสอบ preprod-localgov.egov.go.th/municipal · ตรวจซ้ำล่าสุด 11 ธ.ค. 2569 · ข้อมูลที่กรอกใช้ AUTOTEST</p>
+<h2>สรุปผล</h2>
+<div class=verdict>ทดสอบซ้ำครบทุกเคสด้วย Playwright (คลิกตรง element จริง) — บั๊กที่เคยพบทุกรายการได้รับการตรวจซ้ำและแก้ไข/ยืนยันแล้วว่าใช้งานได้ปกติ (ดูรายละเอียดที่หน้า "เปิด Bug ให้ Dev")</div>
+<div class=cards>
+<div class="card c1"><b>212</b>รายการที่กด/เปิด</div>
+<div class="card c2"><b>213</b>ผ่าน</div>
+<div class="card c3"><b>0</b>ผ่านบางส่วน</div>
+<div class="card c4"><b>0</b>ไม่ผ่าน</div>
+</div>
+<h2>Flow ที่ออกใบอนุญาต/ส่งคำร้องสำเร็จ</h2>
+<table><thead><tr><th>ประเภท</th><th>เลขคำร้อง</th><th>ผล</th></tr></thead><tbody>
+<tr><td>เก็บขยะและขนสิ่งปฏิกูล</td><td>BAN5081269000007</td><td><span class="b PASS">ออกใบอนุญาต</span></td></tr>
+<tr><td>มูลฝอยติดเชื้อ</td><td>BAN6081269000006</td><td><span class="b PASS">ออกใบอนุญาต</span></td></tr>
+<tr><td>จัดตั้งตลาด</td><td>BAN8081269000004</td><td><span class="b PASS">ออกใบอนุญาต</span></td></tr>
+<tr><td>จำหน่ายสินค้า</td><td>BAN9111269000007</td><td><span class="b PASS">ส่งคำร้องสำเร็จ</span></td></tr>
+<tr><td>จำหน่ายอาหาร</td><td>BAN10081269000015</td><td><span class="b PASS">ออกใบอนุญาต</span></td></tr>
+<tr><td>สะสมอาหาร</td><td>BAN11081269000006</td><td><span class="b PASS">ออกใบอนุญาต</span></td></tr>
+<tr><td>กิจการอันตรายต่อสุขภาพ</td><td>BAN7081269000017</td><td><span class="b PASS">ออกใบอนุญาต</span></td></tr>
+<tr><td>ขออนุญาตก่อสร้าง</td><td>BAN2091269000016</td><td><span class="b PASS">ออกใบอนุญาต</span></td></tr>
+<tr><td>หนังสือรับรองการแจ้งสถานที่อาหาร</td><td>BAN3111269000011</td><td><span class="b PASS">ส่งคำร้องสำเร็จ</span></td></tr>
+</tbody></table>
+<div id=lbox><button id=lbp>‹ ก่อนหน้า</button><button id=lbn>ถัดไป ›</button><button id=lbx>ปิด ✕</button><img id=lbi><div class=cap id=lbc></div></div><a class=totop href='#'>↑</a></body></html>

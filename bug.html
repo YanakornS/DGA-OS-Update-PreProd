@@ -1,0 +1,58 @@
+<!doctype html><html lang=th><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>เปิด Bug ให้ Dev - DGA Preprod Tester</title><style>
+*{box-sizing:border-box}
+.topbar{position:sticky;top:0;z-index:99;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#214b78;padding:10px 16px;margin:0 0 16px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.topbar a{color:#fff;text-decoration:none;padding:7px 14px;border-radius:18px;font-size:14px;background:rgba(255,255,255,.15);transition:background .15s}
+.topbar a:hover{background:rgba(255,255,255,.3)}.topbar a.on{background:#fff;color:#214b78;font-weight:bold}
+.topbar .t{color:#fff;font-weight:bold;margin-right:8px;font-size:15px}
+.totop{position:fixed;right:18px;bottom:18px;z-index:99;background:#214b78;color:#fff;width:44px;height:44px;border-radius:50%;text-align:center;line-height:44px;text-decoration:none;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.f button{font-family:inherit;border:1px solid #c3cedd;background:#fff;color:#214b78;padding:8px 16px;border-radius:18px;font-size:13px;cursor:pointer;transition:all .15s}
+.f button:hover{background:#eef2f7}
+.f button.on{background:#214b78;color:#fff;border-color:#214b78}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Sarabun',sans-serif;max-width:1320px;margin:0 auto;padding:0 16px 40px;color:#1d2530;line-height:1.55;background:#f7f9fc}
+html{scroll-behavior:smooth}
+h1{font-size:28px;color:#162e4d}h2{margin-top:30px;border-bottom:2px solid #214b78;padding-bottom:4px;scroll-margin-top:70px;color:#162e4d}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+td,th{border:1px solid #e3e8ef;padding:8px 9px;text-align:left;vertical-align:top}
+th{background:#eef2f7;color:#214b78;font-weight:700}
+tr:hover td{background:#f7fafd}
+.b{display:inline-block;padding:3px 11px;border-radius:12px;color:#fff!important;font-weight:bold;font-size:12px;white-space:nowrap}
+.b.PASS{background:#0a7d2c}.b.FAIL{background:#c0392b}.b.WARN{background:#c27a00}.b.FIXED{background:#0a7d2c}
+td.im img{width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;cursor:zoom-in;margin:2px;transition:transform .15s}
+td.im img:hover{transform:scale(1.07)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.card{border-radius:10px;padding:18px 8px;text-align:center;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.card b{font-size:34px;display:block;line-height:1.1}
+.c1{background:#214b78}.c2{background:#0a7d2c}.c3{background:#c27a00}.c4{background:#c0392b}
+.verdict{border-left:5px solid #0a7d2c;background:#f1faf2;padding:14px 16px;border-radius:8px;font-weight:bold}
+.nobug{border-left:5px solid #0a7d2c;background:#f1faf2;padding:20px;border-radius:8px;font-size:17px}
+#lbox{display:none;position:fixed;inset:0;background:rgba(10,20,35,.92);z-index:200;align-items:center;justify-content:center;flex-direction:column}
+#lbox.on{display:flex}#lbox img{max-width:94vw;max-height:84vh;border-radius:8px;background:#fff}
+#lbox .cap{color:#fff;margin:10px}
+#lbox button{position:absolute;top:14px;background:#fff;border:0;border-radius:20px;padding:8px 16px;cursor:pointer;font-family:inherit}
+#lbx{right:16px}#lbp{left:16px}#lbn{left:140px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gallery figure{margin:0;border:1px solid #e3e8ef;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.gallery img{width:100%;height:150px;object-fit:cover;cursor:zoom-in;display:block}
+.gallery figcaption{padding:8px 10px;font-size:13px;font-weight:bold;color:#214b78}
+.detail-card{border:1px solid #e3e8ef;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.detail-card h3{margin:0 0 8px;color:#162e4d}
+.detail-card .row{margin:5px 0}
+.detail-card .lbl{color:#5b6577;font-weight:bold;display:inline-block;min-width:95px}
+</style><body><div class=topbar><span class=t>DGA Preprod Tester</span><a href="index.html" class="">📋 ผลตามเมนูเว็บ</a><a href="bug.html" class="on">🐞 เปิด Bug ให้ Dev</a><a href="qa.html" class="">🏠 QA Report</a><a href="images.html" class="">🖼 Images Report</a><a href="detail.html" class="">📄 รายงานละเอียด</a></div>
+<h1>บั๊กที่เคยพบระหว่างทดสอบ</h1>
+<div class=verdict>ทุกรายการตรวจซ้ำแล้ว แก้ไข/ยืนยันเรียบร้อย ไม่มีบั๊กค้างให้ Dev แก้ ณ วันที่ 11 ธ.ค. 2569</div>
+<table><thead><tr><th>ID</th><th>Module</th><th>สิ่งที่เจอ</th><th>สาเหตุที่ตรวจพบ</th><th>วิธีแก้/ผลตรวจซ้ำ</th><th>สถานะ</th><th>หลักฐาน</th></tr></thead><tbody>
+<tr><td><b>PRE-004</b></td><td>ค่าธรรมเนียมขยะ/บำบัดน้ำเสีย/น้ำประปา</td><td>เลือกเขต/อำเภอ/ตำบล ใน dropdown ไม่ติด กดแล้วช่องว่างเปล่า</td><td>พิกัดคลิกของเครื่องมือทดสอบไม่ตรง และเลขบัตรประชาชนเช็คซัมผิด ไม่ใช่บั๊กของระบบ</td><td>เปิด dropdown แล้วคลิกนอกช่องเพื่อเลือกค่าไฮไลต์ ใช้เลขบัตรที่เช็คซัมถูกต้อง บันทึกสำเร็จ</td><td><span class="b FIXED">Fixed</span></td><td class=im><a class=lb href="assets/PRE-004_1.png" title="PRE-004"><img src="assets/PRE-004_1.png" loading=lazy></a></td></tr><tr><td><b>PRE-023</b></td><td>กิจการอันตรายต่อสุขภาพ</td><td>เลือกจังหวัดชลบุรีใน dropdown ไม่ได้ เลื่อนหารายการไม่เจอ</td><td>พิกัดคลิกของเครื่องมือทดสอบไม่ตรงกับตำแหน่งจริงของตัวเลือก</td><td>คลิกตรง element จริงของตัวเลือกด้วย Playwright เลือกได้ทันที</td><td><span class="b FIXED">Fixed</span></td><td class=im><a class=lb href="assets/PRE-023_1.png" title="PRE-023"><img src="assets/PRE-023_1.png" loading=lazy></a></td></tr><tr><td><b>PRE-046 / PRE-057</b></td><td>หนังสือรับรองการแจ้งสถานที่อาหาร</td><td>เลือกจังหวัด/ตำบลไม่ได้ และคลิกตำบลแล้วเปิด dropdown เขต/อำเภอแทน</td><td>พิกัดคลิกจากภาพหน้าจอไม่ตรงกับพิกัดคลิกจริงของเบราว์เซอร์ ทำให้คลิกโดนช่องข้างเคียง</td><td>คลิก element จริงผ่าน Playwright เลือกจังหวัด/อำเภอ/ตำบลได้ครบถูกต้องทุกครั้ง</td><td><span class="b FIXED">Fixed</span></td><td class=im><a class=lb href="assets/PRE-046_1.png" title="PRE-046 / PRE-057"><img src="assets/PRE-046_1.png" loading=lazy></a></td></tr><tr><td><b>PRE-047</b></td><td>ระบบสารบรรณอิเล็กทรอนิกส์</td><td>ค้นหาเลขที่หนังสือ 3005 ที่หน้า /e-office/search ไม่มีผลลัพธ์ขึ้นมาเลย</td><td>พิมพ์ค้นหาแค่ “3005” ไม่ตรงกับรูปแบบเลขที่จริงที่มีคำนำหน้า “กค ”</td><td>ค้นหาด้วยเลขที่เต็ม “กค 3005/2569” พบ 4 รายการที่ตรงกัน</td><td><span class="b FIXED">Fixed</span></td><td class=im><a class=lb href="assets/PRE-047_1.png" title="PRE-047"><img src="assets/PRE-047_1.png" loading=lazy></a></td></tr><tr><td><b>PRE-053</b></td><td>จำหน่ายสินค้าในที่หรือทางสาธารณะ</td><td>กรอกข้อมูลถึงขั้นตรวจสอบได้ แต่ยังไม่เคยเดิน Flow ต่อให้จบ</td><td>ยังไม่ทดสอบขั้นแนบเอกสารและส่งเรื่องให้ครบในรอบก่อน</td><td>แนบเอกสาร 4 ไฟล์และกดส่งเรื่องจนจบ ได้เลขที่คำร้อง BAN9111269000007</td><td><span class="b FIXED">Fixed</span></td><td class=im>-</td></tr><tr><td><b>PRE-058</b></td><td>Dropdown จังหวัด/อำเภอ/ตำบล (รวม 3 โมดูล)</td><td>เปิด Dropdown เห็นแค่ 5-6 แถวแรก เลื่อนจอแล้วรายการปิดหรือหายไป เลือกชลบุรีไม่ได้</td><td>พิกัดคลิกของเครื่องมือทดสอบไม่ตรงกับพิกัดจริง ไม่ใช่ตัวระบบไม่รองรับ</td><td>คลิกตรงตัวเลือกจริงด้วย Playwright เลือกได้ถูกต้องทุกฟอร์ม</td><td><span class="b FIXED">Fixed</span></td><td class=im><a class=lb href="assets/PRE-058_1.png" title="PRE-058"><img src="assets/PRE-058_1.png" loading=lazy></a></td></tr>
+</tbody></table>
+<div id=lbox><button id=lbp>‹ ก่อนหน้า</button><button id=lbn>ถัดไป ›</button><button id=lbx>ปิด ✕</button><img id=lbi><div class=cap id=lbc></div></div><a class=totop href='#'>↑</a>
+<script>
+const L=[...document.querySelectorAll('a.lb')];let k=0;
+const sh=()=>{lbi.src=L[k].href;lbc.textContent=(k+1)+' / '+L.length+' · '+(L[k].title||'');lbox.classList.add('on')};
+L.forEach((a,i)=>a.onclick=e=>{e.preventDefault();k=i;sh()});
+lbx.onclick=()=>lbox.classList.remove('on');
+lbp.onclick=()=>{k=(k-1+L.length)%L.length;sh()};
+lbn.onclick=()=>{k=(k+1)%L.length;sh()};
+document.addEventListener('keydown',e=>{if(!lbox.classList.contains('on'))return;if(e.key=='Escape')lbx.click();if(e.key=='ArrowLeft')lbp.click();if(e.key=='ArrowRight')lbn.click()});
+</script>
+</body></html>
