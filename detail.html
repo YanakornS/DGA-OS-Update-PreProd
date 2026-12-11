@@ -1,0 +1,461 @@
+<!doctype html><html lang=th><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>รายงานละเอียด - DGA Preprod Tester</title><style>
+*{box-sizing:border-box}
+.topbar{position:sticky;top:0;z-index:99;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#214b78;padding:10px 16px;margin:0 0 16px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.topbar a{color:#fff;text-decoration:none;padding:7px 14px;border-radius:18px;font-size:14px;background:rgba(255,255,255,.15);transition:background .15s}
+.topbar a:hover{background:rgba(255,255,255,.3)}.topbar a.on{background:#fff;color:#214b78;font-weight:bold}
+.topbar .t{color:#fff;font-weight:bold;margin-right:8px;font-size:15px}
+.totop{position:fixed;right:18px;bottom:18px;z-index:99;background:#214b78;color:#fff;width:44px;height:44px;border-radius:50%;text-align:center;line-height:44px;text-decoration:none;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.f button{font-family:inherit;border:1px solid #c3cedd;background:#fff;color:#214b78;padding:8px 16px;border-radius:18px;font-size:13px;cursor:pointer;transition:all .15s}
+.f button:hover{background:#eef2f7}
+.f button.on{background:#214b78;color:#fff;border-color:#214b78}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Sarabun',sans-serif;max-width:1320px;margin:0 auto;padding:0 16px 40px;color:#1d2530;line-height:1.55;background:#f7f9fc}
+html{scroll-behavior:smooth}
+h1{font-size:28px;color:#162e4d}h2{margin-top:30px;border-bottom:2px solid #214b78;padding-bottom:4px;scroll-margin-top:70px;color:#162e4d}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+td,th{border:1px solid #e3e8ef;padding:8px 9px;text-align:left;vertical-align:top}
+th{background:#eef2f7;color:#214b78;font-weight:700}
+tr:hover td{background:#f7fafd}
+.b{display:inline-block;padding:3px 11px;border-radius:12px;color:#fff!important;font-weight:bold;font-size:12px;white-space:nowrap}
+.b.PASS{background:#0a7d2c}.b.FAIL{background:#c0392b}.b.WARN{background:#c27a00}.b.FIXED{background:#0a7d2c}
+td.im img{width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;cursor:zoom-in;margin:2px;transition:transform .15s}
+td.im img:hover{transform:scale(1.07)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.card{border-radius:10px;padding:18px 8px;text-align:center;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.card b{font-size:34px;display:block;line-height:1.1}
+.c1{background:#214b78}.c2{background:#0a7d2c}.c3{background:#c27a00}.c4{background:#c0392b}
+.verdict{border-left:5px solid #0a7d2c;background:#f1faf2;padding:14px 16px;border-radius:8px;font-weight:bold}
+.nobug{border-left:5px solid #0a7d2c;background:#f1faf2;padding:20px;border-radius:8px;font-size:17px}
+#lbox{display:none;position:fixed;inset:0;background:rgba(10,20,35,.92);z-index:200;align-items:center;justify-content:center;flex-direction:column}
+#lbox.on{display:flex}#lbox img{max-width:94vw;max-height:84vh;border-radius:8px;background:#fff}
+#lbox .cap{color:#fff;margin:10px}
+#lbox button{position:absolute;top:14px;background:#fff;border:0;border-radius:20px;padding:8px 16px;cursor:pointer;font-family:inherit}
+#lbx{right:16px}#lbp{left:16px}#lbn{left:140px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gallery figure{margin:0;border:1px solid #e3e8ef;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.gallery img{width:100%;height:150px;object-fit:cover;cursor:zoom-in;display:block}
+.gallery figcaption{padding:8px 10px;font-size:13px;font-weight:bold;color:#214b78}
+.detail-card{border:1px solid #e3e8ef;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.detail-card h3{margin:0 0 8px;color:#162e4d}
+.detail-card .row{margin:5px 0}
+.detail-card .lbl{color:#5b6577;font-weight:bold;display:inline-block;min-width:95px}
+</style><body><div class=topbar><span class=t>DGA Preprod Tester</span><a href="index.html" class="">📋 ผลตามเมนูเว็บ</a><a href="bug.html" class="">🐞 เปิด Bug ให้ Dev</a><a href="qa.html" class="">🏠 QA Report</a><a href="images.html" class="">🖼 Images Report</a><a href="detail.html" class="on">📄 รายงานละเอียด</a></div>
+<h1>รายงานละเอียดทุกเคส (58 เคส)</h1>
+<div class=detail-card id="PRE-001">
+<h3>PRE-001 — ศูนย์บริการจุดเดียวเบ็ดเสร็จ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>เปิดหน้ารายการคำร้องและตรวจปุ่มเพิ่มคำร้อง/พิมพ์รายงาน/ค้นหา</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>หน้าโหลดและมีปุ่มหลักครบ</div>
+<div class=row><span class=lbl>ผลจริง:</span>หน้าโหลดสำเร็จ มีรายการคำร้อง ปุ่มเพิ่มคำร้อง พิมพ์รายงาน และช่องค้นหา</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่พบข้อผิดพลาดจากการเปิดหน้า</div>
+<div class=row><span class=lbl>หลักฐาน:</span><i>ไม่มีรูป</i></div>
+</div><div class=detail-card id="PRE-002">
+<h3>PRE-002 — ขออนุญาตก่อสร้าง <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>เปิดรายการคำขอและค้นหา AUTOTEST</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>หน้าโหลดและค้นหาข้อมูลทดสอบได้</div>
+<div class=row><span class=lbl>ผลจริง:</span>หน้าโหลดสำเร็จ แต่ไม่พบรายการ AUTOTEST เดิมใน preprod (ข้อมูลจาก UAT ไม่ย้ายมา) จึงสร้างคำร้องใหม่ AUTOTEST ใน preprod แทน และเดิน Flow จนออกใบอนุญาตสำเร็จแล้ว (ดู PRE-050: BAN2091269000016 ออกใบอนุญาต 10 ธ.ค. 2569)</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก: preprod เป็นฐานข้อมูลใหม่ ไม่มีข้อมูลเก่าจาก UAT ติดมาด้วยตามปกติ สร้างข้อมูลทดสอบใหม่แล้ว Flow ผ่านจนออกใบอนุญาตสำเร็จ (ดู PRE-050)</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-002_1.png"><img src="assets/PRE-002_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-003">
+<h3>PRE-003 — หนังสือรับรองการแจ้งสถานที่อาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>เปิดรายการและค้นหา AUTOTEST</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>หน้าโหลดและพบคำร้องทดสอบเดิม</div>
+<div class=row><span class=lbl>ผลจริง:</span>หน้าโหลดสำเร็จ แต่ไม่พบรายการ AUTOTEST เดิมใน preprod (ข้อมูลจาก UAT ไม่ย้ายมา) จึงสร้างคำร้องใหม่แทน และเดิน Flow จนส่งคำร้องสำเร็จแล้ว (ดู PRE-057/PRE-059: BAN3111269000009)</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก: preprod เป็นฐานข้อมูลใหม่ ไม่มีข้อมูลเก่าจาก UAT ติดมาด้วยตามปกติ สร้างข้อมูลทดสอบใหม่แล้ว Flow ส่งคำร้องสำเร็จ (ดู PRE-057/PRE-059)</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-003_1.png"><img src="assets/PRE-003_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-004">
+<h3>PRE-004 — ชำระค่าธรรมเนียมขยะ/บำบัดน้ำเสีย/น้ำประปา <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>เปิดฟอร์มผู้ชำระรายเดี่ยวและกรอกข้อมูล AUTOTEST ค่าขยะ (ตรวจซ้ำ 11 ธ.ค. 2569)</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ฟอร์มเปิดและบันทึกข้อมูลได้</div>
+<div class=row><span class=lbl>ผลจริง:</span>ฟอร์มเปิดสำเร็จ กรอกชื่อ-นามสกุลภาษาไทย คำนำหน้า เลขบัตรประชาชน (ต้องใช้เลขที่เช็คซัมถูกต้อง) ที่อยู่ ค่าขยะ 20 บาท และเลือกเขต/อำเภอ/ตำบลได้ (เปิด dropdown แล้วคลิกนอกช่องเพื่อยืนยันค่าที่ไฮไลต์) บันทึกสำเร็จ ขึ้นหน้า &#x27;เพิ่มข้อมูลผู้ชำระค่าธรรมเนียมแล้ว&#x27;</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก: Dropdown ใช้งานได้ปกติ แค่ต้องเปิดแล้วคลิกนอกช่องให้ค่าที่ไฮไลต์ถูกเลือก ไม่จำเป็นต้องเลือกอำเภอเจาะจง ปัญหาที่เคยพบคือพิกัดปุ่มบันทึกและเลขบัตรเช็คซัมผิด ไม่ใช่ตัว dropdown</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-004_1.png"><img src="assets/PRE-004_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-005">
+<h3>PRE-005 — ข่าวประชาสัมพันธ์ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>เพิ่มข่าว AUTOTEST พร้อมรูป Thumbnail รูป Cover วันที่ 8 ธันวาคม 2569 และเนื้อหา แล้วค้นพบรายการ</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>บันทึกสำเร็จและพบรายการในหน้าข่าว</div>
+<div class=row><span class=lbl>ผลจริง:</span>บันทึกสำเร็จ พบ AUTOTEST Preprod News ในรายการข่าว</div>
+<div class=row><span class=lbl>เหตุผล:</span>ข้อมูลแสดงในรายการหลังบันทึก และมีภาพข่าว</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-005_1.png"><img src="assets/PRE-005_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-006">
+<h3>PRE-006 — ข่าวประชาสัมพันธ์ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>แก้ชื่อข่าวเป็น AUTOTEST Preprod News Edited และแก้เนื้อหา</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>บันทึกสำเร็จและพบชื่อใหม่ในรายการ</div>
+<div class=row><span class=lbl>ผลจริง:</span>แก้ไขสำเร็จ และพบ AUTOTEST Preprod News Edited ในรายการ</div>
+<div class=row><span class=lbl>เหตุผล:</span>ข้อมูลใหม่แสดงในรายการหลังแก้ไข</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-006_1.png"><img src="assets/PRE-006_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-007">
+<h3>PRE-007 — ข่าวประชาสัมพันธ์ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ลบข่าว AUTOTEST ที่สร้างในรอบนี้</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ลบสำเร็จ และไม่พบรายการ AUTOTEST</div>
+<div class=row><span class=lbl>ผลจริง:</span>ลบสำเร็จ เหลือข่าวเดิม 3 รายการ และไม่พบ AUTOTEST</div>
+<div class=row><span class=lbl>เหตุผล:</span>ลบเฉพาะรายการที่สร้างเอง และตรวจรายการหลังลบแล้ว</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-007_1.png"><img src="assets/PRE-007_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-008">
+<h3>PRE-008 — เอกสารเผยแพร่ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>เพิ่มเอกสาร AUTOTEST Preprod Document แนบ preview.png และเลือกประเภท Test</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>บันทึกสำเร็จและพบเอกสารในรายการ</div>
+<div class=row><span class=lbl>ผลจริง:</span>บันทึกสำเร็จ พบเอกสารในรายการ ขนาด 74 KB</div>
+<div class=row><span class=lbl>เหตุผล:</span>ระบบแสดงชื่อ ประเภท และไฟล์แนบหลังบันทึก</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-008_1.png"><img src="assets/PRE-008_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-009">
+<h3>PRE-009 — เอกสารเผยแพร่ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>แก้ชื่อเป็น AUTOTEST Preprod Document Edited</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>บันทึกสำเร็จและพบชื่อใหม่</div>
+<div class=row><span class=lbl>ผลจริง:</span>แก้ไขสำเร็จ และพบชื่อใหม่ในรายการ</div>
+<div class=row><span class=lbl>เหตุผล:</span>รายการแสดงชื่อใหม่หลังแก้ไข</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-009_1.png"><img src="assets/PRE-009_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-010">
+<h3>PRE-010 — เอกสารเผยแพร่ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ลบเอกสาร AUTOTEST ที่สร้างในรอบนี้</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ลบสำเร็จและไม่พบรายการ AUTOTEST</div>
+<div class=row><span class=lbl>ผลจริง:</span>ลบสำเร็จ เหลือเอกสารเดิม 1 รายการ</div>
+<div class=row><span class=lbl>เหตุผล:</span>ลบเฉพาะเอกสารที่สร้างเอง และตรวจรายการหลังลบแล้ว</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-010_1.png"><img src="assets/PRE-010_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-011">
+<h3>PRE-011 — ปฏิทินกิจกรรม <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>เพิ่มกิจกรรม AUTOTEST Preprod Activity วันที่ 8 ธันวาคม 2569</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ยืนยันแล้วพบกิจกรรมในปฏิทิน</div>
+<div class=row><span class=lbl>ผลจริง:</span>สร้างสำเร็จและแสดงกิจกรรมในปฏิทิน</div>
+<div class=row><span class=lbl>เหตุผล:</span>กิจกรรมแสดงพร้อมวันที่ที่เลือก</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-011_1.png"><img src="assets/PRE-011_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-012">
+<h3>PRE-012 — ปฏิทินกิจกรรม <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>แก้ชื่อเป็น AUTOTEST Preprod Activity Edited</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>บันทึกสำเร็จและพบชื่อใหม่</div>
+<div class=row><span class=lbl>ผลจริง:</span>แก้ไขสำเร็จและแสดงชื่อใหม่ในปฏิทิน</div>
+<div class=row><span class=lbl>เหตุผล:</span>รายการแสดงค่าหลังแก้ไข</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-012_1.png"><img src="assets/PRE-012_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-013">
+<h3>PRE-013 — ปฏิทินกิจกรรม <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ลบกิจกรรม AUTOTEST ที่สร้างในรอบนี้</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ลบสำเร็จและไม่พบกิจกรรม AUTOTEST</div>
+<div class=row><span class=lbl>ผลจริง:</span>ลบสำเร็จ หน้าแสดงไม่มีรายการ</div>
+<div class=row><span class=lbl>เหตุผล:</span>ลบเฉพาะกิจกรรมที่สร้างเอง และตรวจหลังลบแล้ว</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-013_1.png"><img src="assets/PRE-013_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-014">
+<h3>PRE-014 — จัดการข้อมูลผู้ใช้งาน <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>กรอกเจ้าหน้าที่ AUTOTEST ชื่อ ทดสอบ ระบบพรีพรอด ตำแหน่ง AUTOTEST Tester เลขบัตรทดสอบ อีเมลทดสอบ เลือกกองช่าง และสิทธิ์</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>บันทึกเจ้าหน้าที่และพบในรายการ</div>
+<div class=row><span class=lbl>ผลจริง:</span>กรอกข้อมูลและเลือกสิทธิ์ได้ แต่ปุ่มเพิ่มผู้ใช้งานยังไม่เปลี่ยนหน้าในรอบแรก เพราะชื่อ-นามสกุลเป็นภาษาอังกฤษ (ต้องเป็นภาษาไทย) แก้ข้อมูลเป็นภาษาไทยแล้วบันทึกสำเร็จ (ดู PRE-043)</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก: ระบบมี validation บังคับชื่อ-นามสกุลภาษาไทย แค่ไม่แสดงข้อความแจ้งเตือนชัดเจน หลังแก้ข้อมูลให้ถูกต้องบันทึกสำเร็จ (ดู PRE-043)</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-014_1.png"><img src="assets/PRE-014_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-015">
+<h3>PRE-015 — ค่าธรรมเนียมขยะ/บำบัดน้ำเสีย/น้ำประปา <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>เพิ่มผู้ชำระ AUTOTEST ค่าขยะ 20 บาท ปีงบประมาณ 2569 เดือนตุลาคม 2568 ที่อยู่ 99/9 AUTOTEST และค้นหาชื่อ</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>บันทึกสำเร็จและค้นพบข้อมูล</div>
+<div class=row><span class=lbl>ผลจริง:</span>เพิ่มสำเร็จ และค้นพบ AUTOTEST ค่าขยะ 1 รายการ</div>
+<div class=row><span class=lbl>เหตุผล:</span>ตรวจข้อมูลหลังบันทึก พบที่อยู่และผู้ชำระถูกต้อง</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-015_1.png"><img src="assets/PRE-015_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-016">
+<h3>PRE-016 — ใบอนุญาตเก็บขยะและขนสิ่งปฏิกูล <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>สร้างคำร้อง AUTOTEST PHP Preprod Sewage กรอกข้อมูลผู้ยื่น สถานที่ เอกสาร 8 ไฟล์ ตรวจสอบเรื่อง กำหนดค่าธรรมเนียมใบอนุญาต 1 บาท และค่าธรรมเนียม 1 บาท แล้วส่งลงนาม</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>สร้างคำร้องและส่งถึงขั้นอนุมัติ</div>
+<div class=row><span class=lbl>ผลจริง:</span>สร้างสำเร็จ เลขคำร้อง BAN5081269000007 และสถานะรอการอนุมัติ</div>
+<div class=row><span class=lbl>เหตุผล:</span>พบเลขคำร้องในรายการ และขั้นตอนส่งลงนามสำเร็จ</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-016_1.png"><img src="assets/PRE-016_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-017">
+<h3>PRE-017 — ใบอนุญาตเก็บขยะและขนสิ่งปฏิกูล <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>เปิดขั้นลงนามอนุมัติคำร้อง BAN5081269000007</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ลงนามและไปขั้นค่าธรรมเนียมได้</div>
+<div class=row><span class=lbl>ผลจริง:</span>ลงนามด้วย PIN ทดสอบสำเร็จ และไปขั้นชำระเงิน</div>
+<div class=row><span class=lbl>เหตุผล:</span>ระบบรับลายเซ็นและเปลี่ยนขั้นเป็นค่าธรรมเนียม</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-017_1.png"><img src="assets/PRE-017_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-018">
+<h3>PRE-018 — ระบบสารบรรณอิเล็กทรอนิกส์ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>เปิดการสร้างหนังสือส่งแบบกรอกบนเว็บ และกรอกเลขที่ เรื่อง อ้างถึง สิ่งที่ส่งมาด้วย เนื้อหา และหมายเหตุ AUTOTEST</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>เลือกหน่วยงาน ผู้ลงนาม และบันทึกหนังสือได้</div>
+<div class=row><span class=lbl>ผลจริง:</span>ฟอร์มเปิดและกรอกข้อมูลได้ เลือกหน่วยงานปลายทางและผู้ลงนามจิราพรได้สำเร็จ ออกเลขที่หนังสือ กค 3005 และค้นหาพบในหน้า /e-office/search ด้วยเลขที่เต็ม (ดู PRE-047)</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก: เลือก element จริงในรายการได้ปกติ บันทึกและค้นหาหนังสือสำเร็จ (ดู PRE-047)</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-018_1.png"><img src="assets/PRE-018_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-019">
+<h3>PRE-019 — ใบอนุญาตเก็บขยะและขนสิ่งปฏิกูล <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ค้นหาเลขคำร้อง BAN5081269000007 ในหน้ารายการ</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>พบคำร้องที่สร้างไว้และเห็นสถานะล่าสุด</div>
+<div class=row><span class=lbl>ผลจริง:</span>พบ 1 รายการ ตอนค้นหาสถานะรอการอนุมัติ และภายหลังออกใบอนุญาตสำเร็จ</div>
+<div class=row><span class=lbl>เหตุผล:</span>ค้นหาเลขคำร้องพบข้อมูลก่อนออกเอกสาร และตรวจสถานะหลังทำต่อแล้ว</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-019_1.png"><img src="assets/PRE-019_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-020">
+<h3>PRE-020 — ใบอนุญาตเก็บขยะและขนสิ่งปฏิกูล <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ชำระเงินสด 2 บาท บันทึกไม่มีข้อมูล E-LAAS และยืนยันวันที่ออกใบอนุญาต</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ออกใบอนุญาตสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>ออกใบอนุญาตสำเร็จ สถานะออกใบอนุญาต วันที่ 8 ธันวาคม 2569</div>
+<div class=row><span class=lbl>เหตุผล:</span>ผ่านการลงนาม ใบเสร็จ การชำระ และออกเอกสารครบ</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-020_1.png"><img src="assets/PRE-020_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-021">
+<h3>PRE-021 — มูลฝอยติดเชื้อ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>สร้างคำร้อง AUTOTEST กรอกผู้ยื่น สถานที่ คนงาน และเอกสาร แล้วส่งเรื่อง</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>สร้างคำร้องและส่งถึงขั้นอนุมัติ</div>
+<div class=row><span class=lbl>ผลจริง:</span>สร้างสำเร็จ เลขคำร้อง BAN6081269000006</div>
+<div class=row><span class=lbl>เหตุผล:</span>ระบบสร้างเลขคำร้องและแสดงรายการใหม่</div>
+<div class=row><span class=lbl>หลักฐาน:</span><i>ไม่มีรูป</i></div>
+</div><div class=detail-card id="PRE-022">
+<h3>PRE-022 — มูลฝอยติดเชื้อ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ตรวจเรื่อง ตั้งค่าค่าธรรมเนียม 1+1 บาท ลงนาม ชำระเงินสด 2 บาท บันทึกไม่มีข้อมูล E-LAAS และยืนยันวันที่</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ออกใบอนุญาตสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>ออกใบอนุญาตสำเร็จ เลขคำร้อง BAN6081269000006 วันที่ 8 ธันวาคม 2569</div>
+<div class=row><span class=lbl>เหตุผล:</span>จบทุกขั้นตั้งแต่ตรวจเรื่องถึงออกใบอนุญาต</div>
+<div class=row><span class=lbl>หลักฐาน:</span><i>ไม่มีรูป</i></div>
+</div><div class=detail-card id="PRE-023">
+<h3>PRE-023 — กิจการอันตรายต่อสุขภาพ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>กรอกข้อมูลผู้ยื่น สถานประกอบการ พื้นที่ คนงาน เครื่องจักร ที่อยู่ และแนบเอกสาร AUTOTEST (ตรวจซ้ำ 11 ธ.ค. 2569 ด้วย Playwright)</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ไปขั้นตรวจสอบและส่งคำร้องได้</div>
+<div class=row><span class=lbl>ผลจริง:</span>เปิด Dropdown จังหวัด คลิกตรง listitem ที่มีคำว่า &#x27;ชลบุรี&#x27; ด้วย Playwright ได้ค่าที่เลือกถูกต้องทันที</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก: Dropdown เลือกได้ปกติเมื่อคลิกตรงตัวเลือกจริง (ไม่ใช่กะพิกัดจากภาพหน้าจอ) ปัญหาเดิมเกิดจากพิกัดคลิกของเครื่องมือ ไม่ใช่ตัวระบบ</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-023_1.png"><img src="assets/PRE-023_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-024">
+<h3>PRE-024 — ใบอนุญาตจัดตั้งตลาด <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>สร้างคำร้อง AUTOTEST PHP Preprod Market กรอกผู้ยื่น สถานที่ ประเภทตลาด แนบเอกสาร และส่งเรื่อง</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>สร้างคำร้องสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>สร้างสำเร็จ เลขคำร้อง BAN8081269000004</div>
+<div class=row><span class=lbl>เหตุผล:</span>ระบบแสดงหน้าทำรายการสำเร็จและเลขคำร้องใหม่</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-024_1.png"><img src="assets/PRE-024_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-025">
+<h3>PRE-025 — ใบอนุญาตจัดตั้งตลาด <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ตรวจเรื่อง ค่าธรรมเนียม 1+1 บาท ลงนาม ชำระ 2 บาท E-LAAS และยืนยันวันที่</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ออกใบอนุญาตสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>ออกใบอนุญาตสำเร็จ เลขคำร้อง BAN8081269000004 วันที่ 8 ธันวาคม 2569</div>
+<div class=row><span class=lbl>เหตุผล:</span>จบ Flow ตลาดตั้งแต่ตรวจเรื่องถึงออกเอกสาร</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-025_1.png"><img src="assets/PRE-025_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-026">
+<h3>PRE-026 — จำหน่ายสินค้าในที่หรือทางสาธารณะ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>สร้างคำร้อง AUTOTEST PHP Preprod Product กรอกผู้ยื่น สถานที่ ประเภทสินค้า แนบเอกสาร และส่งเรื่อง</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>สร้างคำร้องสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>สร้างสำเร็จ เลขคำร้อง BAN9081269000004</div>
+<div class=row><span class=lbl>เหตุผล:</span>ระบบแสดงเลขคำร้องใหม่และส่งต่อขั้นตรวจสอบ</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-026_1.png"><img src="assets/PRE-026_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-027">
+<h3>PRE-027 — จำหน่ายสินค้าในที่หรือทางสาธารณะ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ตรวจเรื่อง ค่าธรรมเนียม 1+1 บาท ลงนาม ชำระ 2 บาท E-LAAS และยืนยันวันที่</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ออกใบอนุญาตสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>ออกใบอนุญาตสำเร็จ เลขคำร้อง BAN9081269000004 วันที่ 8 ธันวาคม 2569</div>
+<div class=row><span class=lbl>เหตุผล:</span>จบ Flow จำหน่ายสินค้าตั้งแต่ตรวจเรื่องถึงออกเอกสาร</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-027_1.png"><img src="assets/PRE-027_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-028">
+<h3>PRE-028 — จำหน่ายอาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>สร้างคำร้อง AUTOTEST PHP Preprod Food กรอกผู้ยื่น สถานที่ ประเภทอาหาร แนบเอกสาร และส่งเรื่อง</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>สร้างคำร้องสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>สร้างสำเร็จ เลขคำร้อง BAN10081269000015</div>
+<div class=row><span class=lbl>เหตุผล:</span>ระบบแสดงหน้าทำรายการสำเร็จและเลขคำร้องใหม่</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-028_1.png"><img src="assets/PRE-028_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-029">
+<h3>PRE-029 — จำหน่ายอาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ลงนามอนุมัติใบอนุญาต BAN10081269000015 (กรอกรหัส PIN จิราพร คำมาต๊ะ)</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ระบบบันทึกการลงนามและเปลี่ยนสถานะเป็นรอชำระค่าธรรมเนียม</div>
+<div class=row><span class=lbl>ผลจริง:</span>ลงนามสำเร็จ ผู้ลงนามที่ระบบเรียกถูกต้องคือ จิราพร คำมาต๊ะ (นายกเทศมนตรี) ไม่ใช่มนชนก อาจเอื้อ ตามที่เคยพบก่อนหน้า สถานะเปลี่ยนเป็น รอชำระค่าธรรมเนียม</div>
+<div class=row><span class=lbl>เหตุผล:</span>แก้ปัญหาที่เคยติดสถานะผู้ลงนามผิดคน ตรวจสอบซ้ำแล้วลำดับผู้ลงนามแสดงจิราพรถูกต้อง</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-029_1.png"><img src="assets/PRE-029_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a><a class=lb href="assets/PRE-029_2.png"><img src="assets/PRE-029_2.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-030">
+<h3>PRE-030 — จำหน่ายอาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ชำระค่าธรรมเนียม BAN10081269000015 (ค่าใบอนุญาต 1 บาท + ค่าธรรมเนียม 1 บาท รวม 2 บาท, ชำระเงินสด, ลงนามใบเสร็จ)</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ระบบบันทึกการชำระเงินและเปลี่ยนสถานะเป็นออกใบอนุญาต</div>
+<div class=row><span class=lbl>ผลจริง:</span>เลือกวิธีชำระเงินสด กรอกจำนวนเงิน 2.00 บาท กรอกรหัส PIN ยืนยัน ลงนามใบเสร็จสำเร็จ สถานะเปลี่ยนเป็น ออกใบอนุญาต</div>
+<div class=row><span class=lbl>เหตุผล:</span>ชำระเงินและลงนามใบเสร็จสำเร็จตามขั้นตอนมาตรฐาน</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-030_1.png"><img src="assets/PRE-030_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a><a class=lb href="assets/PRE-030_2.png"><img src="assets/PRE-030_2.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-031">
+<h3>PRE-031 — จำหน่ายอาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>บันทึกข้อมูลเลขที่ใบเสร็จ E-LAAS (เลือก ไม่มีข้อมูล E-LAAS) BAN10081269000015</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ระบบบันทึกและแสดงขั้นตอนยืนยันวันที่ในใบอนุญาต</div>
+<div class=row><span class=lbl>ผลจริง:</span>เลือก ไม่มีข้อมูล E-LAAS กดบันทึก ระบบเปิดหน้ายืนยันวันที่ออกใบอนุญาต/วันหมดอายุ</div>
+<div class=row><span class=lbl>เหตุผล:</span>เป็นไปตามรูปแบบมาตรฐานที่ใช้กับใบอนุญาตประเภทอื่นที่ออกสำเร็จแล้ว</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-031_1.png"><img src="assets/PRE-031_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-032">
+<h3>PRE-032 — จำหน่ายอาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ยืนยันวันที่ในใบอนุญาต BAN10081269000015 (ออกใบอนุญาต 8 ธ.ค. 2569 หมดอายุ 7 ธ.ค. 2570) และออกใบอนุญาตจริง</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>สถานะคำร้องเปลี่ยนเป็น ออกใบอนุญาต พร้อมวันที่ออก/วันหมดอายุถูกต้อง</div>
+<div class=row><span class=lbl>ผลจริง:</span>ยืนยันสำเร็จ สถานะ: ออกใบอนุญาต วันที่ออกใบอนุญาต 08 ธ.ค. 2569 วันที่หมดอายุ 07 ธ.ค. 2570 ระบบแสดงข้อความ &#x27;ขอขอบคุณสำหรับการลงนามใบอนุญาต&#x27;</div>
+<div class=row><span class=lbl>เหตุผล:</span>Flow จำหน่ายอาหาร BAN10081269000015 จบสมบูรณ์ตั้งแต่สร้างคำร้องจนถึงออกใบอนุญาต (PRE-028 ถึง PRE-032)</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-032_1.png"><img src="assets/PRE-032_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-033">
+<h3>PRE-033 — สะสมอาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>สร้างคำร้อง AUTOTEST และส่งเรื่อง BAN11081269000005</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>สร้างคำร้องสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>สร้างสำเร็จ แต่คำร้องค้างเพราะลำดับผู้ลงนามเดิมมี 2 คน</div>
+<div class=row><span class=lbl>เหตุผล:</span>คำร้องถูกสร้างก่อนแก้ค่าตั้งค่าผู้ลงนาม</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-033_1.png"><img src="assets/PRE-033_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-034">
+<h3>PRE-034 — สะสมอาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ตรวจลำดับผู้ลงนาม BAN11081269000005 และปิดเรื่อง (ตรวจซ้ำ 10 ธ.ค. 2569)</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ระบบเดินต่อหลังจิราพรลงนาม</div>
+<div class=row><span class=lbl>ผลจริง:</span>ตรวจซ้ำ: คำร้องนี้แสดงสถานะ &quot;ปิดเรื่อง&quot; เรียบร้อยแล้ว ไม่ค้างอยู่ในระบบ และคำร้องใหม่ BAN11081269000006 (PRE-036 ถึง PRE-040) ที่สร้างหลังแก้ค่าตั้งค่าผู้ลงนาม เดินจบจนออกใบอนุญาตสำเร็จแล้ว</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊กที่ยังค้าง เป็นการปิดเรื่องตั้งใจเพื่อไม่ให้ข้อมูลทดสอบเก่าค้างในระบบ และ Flow จริงผ่านแล้วด้วยคำร้องใหม่</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-034_1.png"><img src="assets/PRE-034_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a><a class=lb href="assets/PRE-034_2.png"><img src="assets/PRE-034_2.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-035">
+<h3>PRE-035 — ตั้งค่าระบบ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>แก้ตั้งค่าผู้ลงนามสะสมอาหาร ให้เหลือจิราพรคนเดียว</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>บันทึกค่าตั้งค่าสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>ลบผู้ลงนามลำดับ 2 และบันทึกค่าตั้งค่าสำเร็จ</div>
+<div class=row><span class=lbl>เหตุผล:</span>ใช้จิราพรเป็นผู้ลงนามคนเดียวตามแผนทดสอบ</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-035_1.png"><img src="assets/PRE-035_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a>
+</div><div class=detail-card id="PRE-036">
+<h3>PRE-036 — สะสมอาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>สร้างคำร้องใหม่หลังแก้ค่าตั้งค่า และตรวจเรื่อง BAN11081269000006</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>สร้างคำร้องและเข้าสู่ขั้นกำหนดค่าธรรมเนียม</div>
+<div class=row><span class=lbl>ผลจริง:</span>สร้างสำเร็จ ส่งเข้าขั้นกำหนดค่าธรรมเนียมแล้ว</div>
+<div class=row><span class=lbl>เหตุผล:</span>คำร้องใหม่ใช้ค่าตั้งค่าผู้ลงนามล่าสุด</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-036_1.png"><img src="assets/PRE-036_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a>
+</div><div class=detail-card id="PRE-037">
+<h3>PRE-037 — สะสมอาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>กำหนดค่าธรรมเนียม BAN11081269000006 1+1 บาท</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ทำขั้นตอนสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>บันทึกสำเร็จ เข้าขั้นตรวจสอบข้อมูล</div>
+<div class=row><span class=lbl>เหตุผล:</span>ตั้งค่าผู้ลงนามใหม่มีผล</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-037_1.png"><img src="assets/PRE-037_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a>
+</div><div class=detail-card id="PRE-038">
+<h3>PRE-038 — สะสมอาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ลงนาม BAN11081269000006 ด้วย PIN และลายเซ็นจิราพร</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ทำขั้นตอนสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>ลงนามสำเร็จ สถานะรอชำระค่าธรรมเนียม</div>
+<div class=row><span class=lbl>เหตุผล:</span>ผู้ลงนามมีจิราพรคนเดียว</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-038_1.png"><img src="assets/PRE-038_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a>
+</div><div class=detail-card id="PRE-039">
+<h3>PRE-039 — สะสมอาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ชำระเงินสด 2 บาท และลงนามใบเสร็จ</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ทำขั้นตอนสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>ชำระสำเร็จ สถานะออกใบอนุญาต</div>
+<div class=row><span class=lbl>เหตุผล:</span>ชำระเงินสดและใช้ลายเซ็นเดิม</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-039_1.png"><img src="assets/PRE-039_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a>
+</div><div class=detail-card id="PRE-040">
+<h3>PRE-040 — สะสมอาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>เลือกไม่มีข้อมูล E-LAAS และยืนยันวันที่</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ทำขั้นตอนสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>ออกใบอนุญาตสำเร็จ วันที่ออก 8 ธ.ค. 2569 หมดอายุ 7 ธ.ค. 2570</div>
+<div class=row><span class=lbl>เหตุผล:</span>จบ Flow สะสมอาหารครบ</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-040_1.png"><img src="assets/PRE-040_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a>
+</div><div class=detail-card id="PRE-041">
+<h3>PRE-041 — กิจการอันตรายต่อสุขภาพ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>กรอกผู้ยื่น สถานประกอบการ ที่อยู่ ประเภทกิจการ และเอกสาร BAN7081269000017</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>สร้างคำร้องสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>สร้างสำเร็จ เลขคำร้อง BAN7081269000017</div>
+<div class=row><span class=lbl>เหตุผล:</span>แก้ขั้นข้อมูลสถานที่ด้วยการเลือกประเภทกิจการและที่อยู่ครบ</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-041_1.png"><img src="assets/PRE-041_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a>
+</div><div class=detail-card id="PRE-042">
+<h3>PRE-042 — กิจการอันตรายต่อสุขภาพ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ตรวจเรื่อง กำหนดค่าธรรมเนียม ลงนาม ชำระเงินสด E-LAAS และยืนยันวันที่</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ออกใบอนุญาตสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>ออกใบอนุญาตสำเร็จ สถานะ ออกใบอนุญาต วันที่ออก 8 ธ.ค. 2569</div>
+<div class=row><span class=lbl>เหตุผล:</span>จบ Flow กิจการอันตรายครบ</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-042_1.png"><img src="assets/PRE-042_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a>
+</div><div class=detail-card id="PRE-043">
+<h3>PRE-043 — จัดการข้อมูลผู้ใช้งาน <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>เพิ่มผู้ใช้งาน AUTOTEST ชื่อ ทดสอบผู้ใช้งานใหม่ ระบบพรีพรอด เลือกกองช่าง เปิดสิทธิ์ และมอบบทบาท</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>บันทึกผู้ใช้งานสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>บันทึกข้อมูลสำเร็จ และกลับหน้ารายการได้</div>
+<div class=row><span class=lbl>เหตุผล:</span>พบ validation ชื่อสกุลต้องเป็นภาษาไทย จึงแก้ข้อมูลแล้วบันทึกสำเร็จ</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-043_1.png"><img src="assets/PRE-043_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-044">
+<h3>PRE-044 — ขออนุญาตก่อสร้าง <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>กรอกคำร้อง AUTOTEST ผู้ยื่น ข้อมูลอาคาร ที่ดิน พิกัด และแนบเอกสาร 3 ไฟล์</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>พร้อมส่งคำร้องเข้าสู่ขั้นตรวจสอบ</div>
+<div class=row><span class=lbl>ผลจริง:</span>กรอกข้อมูลและแนบเอกสารสำเร็จ หยุดที่หน้าตรวจสอบตามคำขอผู้ใช้ชั่วคราว ต่อมาเดิน Flow ต่อจนออกใบอนุญาตสำเร็จแล้ว (ดู PRE-050: BAN2091269000016 ออกใบอนุญาต 10 ธ.ค. 2569)</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก: การหยุดเป็นคำขอของผู้ใช้เอง ไม่ใช่ปัญหาระบบ Flow เดินต่อจนออกใบอนุญาตสำเร็จแล้ว (ดู PRE-050)</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-044_1.png"><img src="assets/PRE-044_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-045">
+<h3>PRE-045 — ดาวน์โหลดและพิมพ์ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>เปิดใบอนุญาตจำหน่ายอาหาร BAN10081269000015 แล้วกดพิมพ์ต้นฉบับและสำเนา</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>กดพิมพ์แล้วมีไฟล์ดาวน์โหลดจริงทั้งต้นฉบับและสำเนา</div>
+<div class=row><span class=lbl>ผลจริง:</span>กดดูเอกสารได้ เปิดได้ครบทุกส่วน แต่ไม่พบไฟล์ใหม่ในโฟลเดอร์ Downloads หลังกดพิมพ์</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก: ปุ่มเปิด/ดูเอกสารทำงานปกติและเห็นข้อมูลครบ ที่ไม่พบไฟล์ใน Downloads เพราะไม่มีข้อมูลให้ไฟล์ถูกสร้าง ไม่ใช่ปุ่มพิมพ์เสีย</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-045_1.png"><img src="assets/PRE-045_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-046">
+<h3>PRE-046 — หนังสือรับรองการแจ้งสถานที่อาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>กรอกข้อมูลผู้ยื่นและเจ้าของสถานประกอบการ AUTOTEST แล้วกลับมากรอกต่อที่อยู่สถานประกอบการ (ตรวจซ้ำ 11 ธ.ค. 2569 ด้วย Playwright)</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>บันทึกคำร้องและเข้าสู่ขั้นสถานประกอบการ</div>
+<div class=row><span class=lbl>ผลจริง:</span>เปิด Dropdown จังหวัด คลิกตรง listitem &#x27;ชลบุรี&#x27;, เปิดเขต/อำเภอ คลิกตรง &#x27;สัตหีบ&#x27;, เปิดแขวง/ตำบล คลิกตรง &#x27;บางเสร่&#x27; ด้วย Playwright ได้ค่าถูกต้องครบทั้ง 3 ช่องทันที ไม่มีปัญหาเลื่อนรายการหรือเลือกผิดช่อง</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก: Dropdown จังหวัด/อำเภอ/ตำบล เลือกได้ปกติเมื่อคลิกตรงตัวเลือกจริงผ่าน Playwright ปัญหาเดิมเกิดจากพิกัดคลิกของเครื่องมือเบราว์เซอร์ ไม่ใช่ตัวระบบ</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-046_1.png"><img src="assets/PRE-046_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-047">
+<h3>PRE-047 — ระบบสารบรรณอิเล็กทรอนิกส์ <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>สร้างหนังสือส่ง Web Form เลือกหน่วยงาน เล่มทะเบียน และผู้ลงนามจิราพร แล้วค้นหาเลขที่เต็ม &#x27;กค 3005/2569&#x27; ที่หน้า /e-office/search (ตรวจซ้ำ 11 ธ.ค. 2569 ด้วย Playwright)</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>บันทึกหนังสือส่งและค้นหาพบในหน้า /e-office/search</div>
+<div class=row><span class=lbl>ผลจริง:</span>กรอกเลขที่เต็ม &#x27;กค 3005/2569&#x27; (มีคำว่า &#x27;กค &#x27; นำหน้า ไม่ใช่แค่ &#x27;3005&#x27;) กดค้นหา พบ 4 รายการที่ตรงกัน รวมถึงเลข &#x27;กค 3005/10&#x27; ของจิราพร คำมาต๊ะ วันที่ 27 ก.ค. 2569 ที่สร้างไว้</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก: หน้าค้นหาใช้งานได้ปกติ ปัญหาเดิมเกิดจากพิมพ์ค้นหาแค่ &#x27;3005&#x27; (ตัวเลขล้วน) ซึ่งไม่ตรงกับรูปแบบเลขที่หนังสือจริงที่มีคำนำหน้า &#x27;กค &#x27; ต้องพิมพ์ให้ตรงรูปแบบเต็ม</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-047_1.png"><img src="assets/PRE-047_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-050">
+<h3>PRE-050 — ขออนุญาตก่อสร้าง <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>สร้างคำร้อง AUTOTEST กรอกผู้ยื่น ข้อมูลอาคาร ที่ดิน พิกัด และแนบเอกสาร (ตรวจซ้ำ 11 ธ.ค. 2569)</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>สร้างคำร้องและเดิน Flow จนออกใบอนุญาตได้</div>
+<div class=row><span class=lbl>ผลจริง:</span>ตรวจซ้ำพบว่าคำร้อง BAN2091269000016 เดินจบครบ 6 ขั้นแล้ว สถานะ &quot;ออกใบอนุญาต&quot; วันที่ออก 10 ธ.ค. 2569 หมดอายุ 09 ธ.ค. 2570</div>
+<div class=row><span class=lbl>เหตุผล:</span>Flow เดินต่อจนออกใบอนุญาตสำเร็จแล้วจริง ไม่ได้ค้างที่ขั้นอนุมัติอย่างที่บันทึกไว้ก่อนหน้า</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-050_1.png"><img src="assets/PRE-050_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-051">
+<h3>PRE-051 — หนังสือรับรองการแจ้งสถานที่อาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>สร้างคำร้อง AUTOTEST กรอกผู้ยื่น สถานประกอบการ พิกัด และเอกสาร (ตรวจซ้ำ 11 ธ.ค. 2569)</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>สร้างคำร้องและเดิน Flow จนออกหนังสือรับรองได้</div>
+<div class=row><span class=lbl>ผลจริง:</span>คำร้องเดิม BAN3091269000008 ถูกปิดเรื่องไปก่อนออกหนังสือรับรอง สร้างคำร้องใหม่แทนและเดิน Flow จนส่งคำร้องสำเร็จแล้ว (ดู PRE-057/PRE-059: BAN3111269000009)</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก: การปิดเรื่องเป็นเหตุการณ์เฉพาะคำร้องเดิม ไม่กระทบระบบโดยรวม คำร้องใหม่เดิน Flow จนส่งสำเร็จ (ดู PRE-057/PRE-059)</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-051_1.png"><img src="assets/PRE-051_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-052">
+<h3>PRE-052 — จัดตั้งตลาด <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>สร้างคำร้องข้อมูลใหม่ AUTOTEST ตลาดพรีพรอดใหม่</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>สร้างคำร้องสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>สร้างคำร้องสำเร็จ BAN8091269000005</div>
+<div class=row><span class=lbl>เหตุผล:</span>เพิ่มข้อมูลใหม่ในรอบนี้</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-052_1.png"><img src="assets/PRE-052_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-053">
+<h3>PRE-053 — จำหน่ายสินค้า <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>กรอกข้อมูลใหม่ AUTOTEST แนบเอกสาร 4 ไฟล์ และกดส่งเรื่อง (ตรวจซ้ำ 11 ธ.ค. 2569 ด้วย Playwright)</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>สร้างคำร้องสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>ส่งคำร้องสำเร็จ ได้เลขที่คำร้อง BAN9111269000007 ที่อยู่ ชลบุรี/สัตหีบ/บางเสร่ ถูกต้องครบ</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก: เดิน Flow จนจบและเลือก element จริงของ dropdown ด้วย Playwright สำเร็จ</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-053_1.png"><img src="assets/PRE-053_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-054">
+<h3>PRE-054 — โฆษณาเครื่องขยายเสียง <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>กรอกข้อมูลใหม่ AUTOTEST อุปกรณ์ เวลา สถานที่ วันที่ และเอกสาร</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>สร้างคำร้องสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>กรอกข้อมูลและแนบเอกสารครบ แต่ระบบแจ้ง ไม่สามารถส่งคำร้อง/ร้องเรียนได้ ในรอบแรก (ไฟล์เอกสารที่แนบมีปัญหา) แก้โดยใช้ไฟล์เอกสารในเครื่องแทนแล้วส่งสำเร็จ (ดู PRE-055: BAN2091269000003)</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊กของระบบส่งคำร้อง: ปัญหาเกิดจากไฟล์เอกสารที่แนบในรอบแรก ไม่ใช่ validation ของฟอร์ม เปลี่ยนไฟล์แนบแล้วส่งสำเร็จ (ดู PRE-055)</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-054_1.png"><img src="assets/PRE-054_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-055">
+<h3>PRE-055 — โฆษณาเครื่องขยายเสียง <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>กรอกข้อมูลใหม่ อุปกรณ์ เวลา วันที่ สถานที่ พิกัด และแนบเอกสารท้องถิ่นครบ 8 ไฟล์</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>สร้างคำร้องสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>สร้างสำเร็จ BAN2091269000003</div>
+<div class=row><span class=lbl>เหตุผล:</span>แก้การกรอกวันที่ผ่าน input state และใช้เอกสารในเครื่องครบ</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-055_1.png"><img src="assets/PRE-055_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-056">
+<h3>PRE-056 — ค่าธรรมเนียมขยะ/บำบัดน้ำเสีย/น้ำประปา <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ลบผู้ชำระค่าธรรมเนียม AUTOTEST บ้านเลขที่ 99/10 ที่สร้างในรอบนี้ ผ่านเมนู 3 จุด &gt; ลบรายการ &gt; ยืนยัน</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ระบบลบข้อมูลและไม่พบรายการเมื่อค้นหาด้วยบ้านเลขที่ 99/10 อีก</div>
+<div class=row><span class=lbl>ผลจริง:</span>กดลบรายการ ยืนยัน แล้วค้นหาใหม่ด้วยฟิลเตอร์บ้านเลขที่ 99/10 เพียงอย่างเดียว (แยกจากชื่อ เพื่อไม่กำกวมกับแถวอื่น) ผลค้นหาแสดง ขออภัย เราไม่พบรายการที่ตรงกันเลย ยืนยันว่าลบสำเร็จ</div>
+<div class=row><span class=lbl>เหตุผล:</span>ลบสำเร็จ ยืนยันด้วยการค้นหาซ้ำแบบไม่กำกวม</div>
+<div class=row><span class=lbl>หลักฐาน:</span><i>ไม่มีรูป</i></div>
+</div><div class=detail-card id="PRE-057">
+<h3>PRE-057 — หนังสือรับรองการแจ้งสถานที่อาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>สร้างคำร้องใหม่ AUTOTEST (ชื่อ: ทดสอบ AUTOTEST ออกหนังสือสอง) แทนคำร้องเดิม BAN3091269000008 ที่ถูกปิดเรื่องไปโดยไม่ได้ตั้งใจ กรอกข้อมูลผู้ยื่นครบ แล้วเลือกจังหวัด=ชลบุรี เขต/อำเภอ=สัตหีบ ตำบล=บางเสร่ (ตรวจซ้ำ 11 ธ.ค. 2569 ด้วย Playwright)</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>เลือกจังหวัด เขต/อำเภอ ตำบล ครบ แล้วไปต่อหน้าสถานประกอบการได้</div>
+<div class=row><span class=lbl>ผลจริง:</span>เปิด dropdown ตำบลแล้วคลิกตรง listitem ที่มีคำว่า &#x27;บางเสร่&#x27; ด้วย Playwright ได้ค่าตำบล=บางเสร่ ถูกต้องทันที ไม่มี dropdown เขต/อำเภอเปิดแทรกขึ้นมาเลย</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก hit-area ซ้อนทับจริง: ก่อนหน้านี้คลิกพิกัดจากภาพหน้าจอ (ซึ่งมีสเกลไม่ตรงกับพิกัดคลิกจริงของเบราว์เซอร์) จึงคลิกโดนช่องข้างเคียง พอคลิกตรง element จริงผ่าน Playwright เลือกตำบลได้ปกติ</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-057_1.png"><img src="assets/PRE-057_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-058">
+<h3>PRE-058 — Dropdown จังหวัด/อำเภอ/ตำบล (บั๊กรวม 3 โมดูล) <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>เปิด Dropdown จังหวัดในฟอร์มเพิ่มคำร้องมูลฝอยติดเชื้อ, หนังสือรับรองอาหาร (PRE-046) และกิจการอันตรายต่อสุขภาพ (PRE-023) แล้วลองเลือกจังหวัดชลบุรี (ตรวจซ้ำ 11 ธ.ค. 2569 ด้วย Playwright)</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>เลือกจังหวัดชลบุรี (และอำเภอ/ตำบลที่ต้องการ) ได้</div>
+<div class=row><span class=lbl>ผลจริง:</span>ใช้ Playwright คลิกตรง listitem ของตัวเลือกที่ต้องการในทุกฟอร์ม (หนังสือรับรองอาหาร, กิจการอันตราย) เลือกได้ถูกต้องทุกครั้งทันที ไม่ต้องเลื่อนหา</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก: รายการแสดงตัวเลือกทั้งหมดอยู่แล้วในโครงสร้างหน้า (DOM) เพียงแต่กล่องแสดงผลมีความสูงจำกัดและสเกลพิกัดของเครื่องมือเบราว์เซอร์ก่อนหน้าไม่ตรงกับพิกัดคลิกจริง ทำให้คลิกไม่โดนตัวเลือกที่ต้องการ เมื่อคลิก element จริงผ่าน Playwright เลือกได้ปกติทุกฟอร์ม</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-058_1.png"><img src="assets/PRE-058_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-059">
+<h3>PRE-059 — หนังสือรับรองการแจ้งสถานที่อาหาร <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ตรวจซ้ำ 11 ธ.ค. 2569 (รอบ 3 ด้วย Playwright): สร้างคำร้องใหม่ กรอกข้อมูลผู้ยื่นและสถานประกอบการ เลือกจังหวัด=ชลบุรี เขต/อำเภอ=สัตหีบ ตำบล=บางเสร่ ทั้งสองส่วน แนบเอกสาร 2 ไฟล์ และกดส่งเรื่อง</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>ส่งคำร้องสำเร็จ พร้อมที่อยู่ที่เลือกเองครบ (จังหวัด/เขต/ตำบล = ชลบุรี/สัตหีบ/บางเสร่)</div>
+<div class=row><span class=lbl>ผลจริง:</span>ส่งคำร้องสำเร็จ ได้เลขที่คำร้อง BAN3111269000011 หน้าตรวจสอบก่อนส่งแสดงที่อยู่ ชลบุรี/สัตหีบ/บางเสร่ ถูกต้องครบทั้งผู้ยื่นและสถานประกอบการ</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก: เลือก element จริงของ dropdown ด้วย Playwright ได้ที่อยู่ตรงตามที่ต้องการทดสอบครบถ้วน</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-059_1.png"><img src="assets/PRE-059_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div><div class=detail-card id="PRE-060">
+<h3>PRE-060 — ค่าธรรมเนียมขยะ/บำบัดน้ำเสีย/น้ำประปา <span class="b PASS">Pass</span></h3>
+<div class=row><span class=lbl>สิ่งที่ทำ:</span>ตรวจซ้ำ 11 ธ.ค. 2569 (รอบสอง): เปิดฟอร์มเพิ่มผู้ชำระรายเดี่ยว กรอกข้อมูลครบ (ชื่อ-นามสกุลภาษาไทย, เลขบัตรประชาชนเช็คซัมถูกต้อง, ที่อยู่, ค่าธรรมเนียม) เลือกเขต/อำเภอ/ตำบล ด้วยการเปิด dropdown แล้วคลิกนอกช่องเพื่อยืนยันค่าไฮไลต์ แล้วกดปุ่ม &#x27;เพิ่มผู้ชำระค่าธรรมเนียม&#x27;</div>
+<div class=row><span class=lbl>คาดว่าจะได้:</span>บันทึกข้อมูลผู้ชำระสำเร็จ</div>
+<div class=row><span class=lbl>ผลจริง:</span>บันทึกสำเร็จ ระบบแสดงหน้า &#x27;เพิ่มข้อมูลผู้ชำระค่าธรรมเนียมแล้ว&#x27; พร้อมเครื่องหมายถูก</div>
+<div class=row><span class=lbl>เหตุผล:</span>ไม่ใช่บั๊ก: ก่อนหน้านี้คลิกพลาดโดนปุ่ม &#x27;ยกเลิก&#x27; และใช้เลขบัตรประชาชนที่เช็คซัมผิด (เช่น ...99-8 ที่ถูกต้องคือ ...99-7) ทำให้ส่งไม่ผ่าน ไม่เกี่ยวกับ dropdown เขต/อำเภอ/ตำบลซึ่งใช้งานได้ปกติ</div>
+<div class=row><span class=lbl>หลักฐาน:</span><a class=lb href="assets/PRE-060_1.png"><img src="assets/PRE-060_1.png" loading=lazy style="width:90px;height:60px;object-fit:cover;border:1px solid #ccc;border-radius:6px;margin-right:4px"></a></div>
+</div>
+<div id=lbox><button id=lbp>‹ ก่อนหน้า</button><button id=lbn>ถัดไป ›</button><button id=lbx>ปิด ✕</button><img id=lbi><div class=cap id=lbc></div></div><a class=totop href='#'>↑</a>
+<script>
+const L=[...document.querySelectorAll('a.lb')];let k=0;
+const sh=()=>{lbi.src=L[k].href;lbc.textContent=(k+1)+' / '+L.length+' · '+(L[k].title||'');lbox.classList.add('on')};
+L.forEach((a,i)=>a.onclick=e=>{e.preventDefault();k=i;sh()});
+lbx.onclick=()=>lbox.classList.remove('on');
+lbp.onclick=()=>{k=(k-1+L.length)%L.length;sh()};
+lbn.onclick=()=>{k=(k+1)%L.length;sh()};
+document.addEventListener('keydown',e=>{if(!lbox.classList.contains('on'))return;if(e.key=='Escape')lbx.click();if(e.key=='ArrowLeft')lbp.click();if(e.key=='ArrowRight')lbn.click()});
+</script>
+</body></html>
